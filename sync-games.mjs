@@ -85,11 +85,19 @@ function existingCover(card) {
 function existingTag(card) {
   return card?.match(/<div class="tag"[^>]*>[\s\S]*?<\/div>/)?.[0] || '<div class="tag">Android</div>';
 }
+function sanitizeOldCard(card) {
+  return card.replace(/<p data-tr="([^"]*)" data-en="([^"]*)">[^]*?<\/p>/, (match,tr,en) => {
+    const trText = clean(tr), enText = clean(en);
+    if (!trText && !enText) return match;
+    const [a,b] = langText(trText,enText,'');
+    return '<p ' + trans(a,b) + '>' + esc(a) + '</p>';
+  });
+}
 function renderCard(id, tr, en, old) {
   const [titleTR,titleEN] = langText(boot(tr?.title), boot(en?.title), id);
   const [summaryTR,summaryEN] = langText(clean(tr?.summary), clean(en?.summary), '');
   // If neither locale includes a usable description, keep the old card.
-  if (!summaryTR && old) return old;
+  if (!summaryTR && old) return sanitizeOldCard(old);
   const descTR = summaryTR || 'Google Play üzerinden oyun hakkında bilgi al.';
   const descEN = summaryEN || 'Learn more about this game on Google Play.';
   const icon = safeIcon(tr?.icon) || safeIcon(en?.icon);
@@ -122,7 +130,7 @@ function updateHtml(html, trList, enList) {
   // An unrelated or malformed discovery must never replace the list.
   if (![...old.keys(),...FALLBACK_IDS].some(id => found.has(id))) throw new Error('Bilinen oyunlarin hicbiri dogrulanamadi; listeye dokunulmadi.');
   const ids = [...old.keys(), ...[...found].filter(id => !old.has(id)).sort()];
-  const newCards = ids.map(id => found.has(id) ? renderCard(id,tr.get(id),en.get(id),old.get(id)) : old.get(id));
+  const newCards = ids.map(id => found.has(id) ? renderCard(id,tr.get(id),en.get(id),old.get(id)) : sanitizeOldCard(old.get(id)));
   // No deletion based solely on a temporary missing/region-specific result.
   const content = '\n      ' + newCards.join('\n      ');
   const replacement = m[1] + content + m[3];
@@ -151,7 +159,11 @@ function selfTest() {
   assert.match(r.html,/Test &amp; &lt;truck&gt;/);
   assert.ok(!r.html.includes('javascript:alert(1)'));
   assert.match(r.html,/Sürüşü öğren\. Dokuz eğitim dersi\. BTS Truck Manager&#39;da &amp; test\. ve daha fazlası\./);
-  assert.ok(!r.html.includes('&lt;br&gt;') && !r.html.includes('&amp;#39;'));
+  const firstCard = [...r.html.matchAll(/<article class="game">[\s\S]*?<\/article>/g)].map(m=>m[0]).find(c=>idFromCard(c)===FALLBACK_IDS[0]);
+  assert.ok(firstCard && !firstCard.includes('&lt;br&gt;') && !firstCard.includes('&amp;#39;'));
+  for (const match of r.html.matchAll(/<p data-tr="([^"]*)" data-en="([^"]*)">/g)) {
+    assert.ok(!match[0].includes('&lt;br&gt;') && !match[0].includes('&amp;#39;'));
+  }
   assert.equal(clean('Merhaba&lt;br /&gt;BTS&#39;de &amp;amp; test'),"Merhaba. BTS'de & test");
   assert.equal(clean('Bir <b>kelime</b> ve &#x15F;'), 'Bir kelime ve ş');
   assert.ok(clean('uzun '.repeat(100)).length <= 220);
