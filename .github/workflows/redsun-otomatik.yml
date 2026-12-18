@@ -1,11 +1,45 @@
-name: RedSun - Google Play otomatik guncelleme
+name: RedSun Google Play Otomatik Guncelleme
 
 on:
   push:
     branches: [main]
   schedule:
-    # UTC 07:17 = Türkiye 10:17
     - cron: '17 7 * * *'
+      - name: GitHub kullanicisini ayarla
+        if: steps.sync.outcome == 'success'
+        run: git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Oyun degisikliklerini kaydet
+        if: steps.sync.outcome == 'success'
+        run: 'if ! git diff --quiet -- index.html; then git add index.html && git commit -m "Google Play oyun listesini guncelle" && git push origin HEAD:main; else echo "Degisiklik yok"; fi'
+
+      - name: Pages ayarlari
+        uses: actions/configure-pages@v5
+
+      - name: Siteyi hazirla
+        run: mkdir -p "$RUNNER_TEMP/redsun-site" && git archive HEAD | tar -x -C "$RUNNER_TEMP/redsun-site" && rm -rf "$RUNNER_TEMP/redsun-site/.github" && rm -f "$RUNNER_TEMP/redsun-site/sync-games.mjs"
+
+      - name: Site paketini yukle
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/redsun-site
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Siteyi yayinla
+        id: deployment
+        uses: actions/deploy-pages@v4
+
   workflow_dispatch:
 
 concurrency:
@@ -17,7 +51,6 @@ permissions:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -26,11 +59,13 @@ jobs:
     steps:
       - name: Depoyu al
         uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-          ref: main
-      - name: Node.js hazirla
+
+      - name: Node.js kurulumu
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Google Play oyunlarini kontrol et
+
+      - name: Google Play kontrolu
+        id: sync
+        continue-on-error: true
+        run: npm install --prefix "$RUNNER_TEMP/redsun-sync" --no-save --ignore-scripts --no-audit --no-fund google-play-scraper@10.1.4 && cp sync-games.mjs "$RUNNER_TEMP/redsun-sync/sync-games.mjs" && node "$RUNNER_TEMP/redsun-sync/sync-games.mjs" --self-test && node "$RUNNER_TEMP/redsun-sync/sync-games.mjs"
