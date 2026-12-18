@@ -5,6 +5,40 @@ on:
     branches: [main]
   schedule:
     - cron: '17 7 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: redsun-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v6
+
+      - name: Node.js kurulumu
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Google Play kontrolu
+        id: sync
+        continue-on-error: true
+        run: npm install --prefix "$RUNNER_TEMP/redsun-sync" --no-save --ignore-scripts --no-audit --no-fund google-play-scraper@10.1.4 && cp sync-games.mjs "$RUNNER_TEMP/redsun-sync/sync-games.mjs" && node "$RUNNER_TEMP/redsun-sync/sync-games.mjs" --self-test && node "$RUNNER_TEMP/redsun-sync/sync-games.mjs"
+
+      - name: Hata durumunda eski siteyi koru
+        if: steps.sync.outcome == 'failure'
+        run: git restore -- index.html
+
       - name: GitHub kullanicisini ayarla
         if: steps.sync.outcome == 'success'
         run: git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -39,33 +73,3 @@ on:
       - name: Siteyi yayinla
         id: deployment
         uses: actions/deploy-pages@v4
-
-  workflow_dispatch:
-
-concurrency:
-  group: redsun-pages
-  cancel-in-progress: false
-
-permissions:
-  contents: read
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
-      pages: read
-    steps:
-      - name: Depoyu al
-        uses: actions/checkout@v6
-
-      - name: Node.js kurulumu
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Google Play kontrolu
-        id: sync
-        continue-on-error: true
-        run: npm install --prefix "$RUNNER_TEMP/redsun-sync" --no-save --ignore-scripts --no-audit --no-fund google-play-scraper@10.1.4 && cp sync-games.mjs "$RUNNER_TEMP/redsun-sync/sync-games.mjs" && node "$RUNNER_TEMP/redsun-sync/sync-games.mjs" --self-test && node "$RUNNER_TEMP/redsun-sync/sync-games.mjs"
