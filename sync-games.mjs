@@ -8,11 +8,53 @@ const FALLBACK_IDS = [
   'com.redsun.mazeb'
 ];
 const validId = id => typeof id === 'string' && /^[a-zA-Z][a-zA-Z0-9_]*(?:\.[a-zA-Z0-9_]+)+$/.test(id);
-const clean = (s, max = 400) => typeof s === 'string' ? s.replace(/\s+/g, ' ').trim().slice(0, max) : '';
+// Google Play can return HTML, HTML entities, or entities escaped twice.
+const entities = {
+  amp:'&', lt:'<', gt:'>', quot:'"', apos:"'", nbsp:' ',
+  ndash:'–', mdash:'—', hellip:'…', lsquo:'‘', rsquo:'’',
+  ldquo:'“', rdquo:'”', bull:'•', middot:'·', copy:'©', reg:'®',
+  ccedil:'ç', Ccedil:'Ç', ouml:'ö', Ouml:'Ö', uuml:'ü', Uuml:'Ü',
+  aacute:'á', eacute:'é', Eacute:'É', ecirc:'ê', agrave:'à',
+  ocirc:'ô', szlig:'ß', trade:'™'
+};
+function decodeEntities(value) {
+  let output = typeof value === 'string' ? value : '';
+  for (let pass = 0; pass < 3; pass++) {
+    const decoded = output.replace(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]+);/gi, (match, entity) => {
+      if (entity[0] !== '#') return Object.hasOwn(entities,entity) ? entities[entity] : match;
+      const hex = entity[1]?.toLowerCase() === 'x';
+      const code = Number.parseInt(entity.slice(hex ? 2 : 1), hex ? 16 : 10);
+      return Number.isInteger(code) && code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : ' ';
+    });
+    if (decoded === output) break;
+    output = decoded;
+  }
+  return output;
+}
+function shorten(text, max) {
+  if (text.length <= max) return text;
+  const chunk = text.slice(0,max-1);
+  const lastSentence = Math.max(chunk.lastIndexOf('. '), chunk.lastIndexOf('! '), chunk.lastIndexOf('? '));
+  if (lastSentence >= Math.floor(max*0.68)) return chunk.slice(0,lastSentence+1);
+  const lastSpace = chunk.lastIndexOf(' ');
+  return (lastSpace > 0 ? chunk.slice(0,lastSpace) : chunk).trimEnd() + '…';
+}
+function clean(s, max = 220) {
+  const text = decodeEntities(s)
+    .replace(/<!--[^]*?-->/g,' ')
+    .replace(/<(script|style)\b[^>]*>[^]*?<\/\1\s*>/gi,' ')
+    .replace(/<\s*br\b[^>]*>|<\s*\/?(?:p|div|li|ul|ol|h[1-6])\b[^>]*>/gi,'\n')
+    .replace(/<\/?[a-z][^>]*>/gi,'')
+    .replace(/[\t\r\f\v]+/g,' ')
+    .split(/\n+/).map(x => x.trim()).filter(Boolean)
+    .reduce((result,line) => result ? result + (/[.!?…;:–—]$/.test(result) ? ' ' : '. ') + line : line, '')
+    .replace(/\s+/g,' ').trim();
+  return shorten(text,max);
+}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const trans = (tr, en) => 'data-tr="' + esc(tr) + '" data-en="' + esc(en) + '"';
 const langText = (a, b, fallback) => [a || b || fallback, b || a || fallback];
-const boot = (s) => clean(s, 120);
+const boot = s => shorten(decodeEntities(s).replace(/\s+/g,' ').trim(),120);
 const idFromCard = card => {
   const raw = /play\.google\.com\/store\/apps\/details\?id=([a-zA-Z0-9_.]+)/.exec(card)?.[1];
   return validId(raw) ? raw : null;
@@ -100,7 +142,7 @@ async function fetchList(gplay,lang,country) {
 function selfTest() {
   const html = fs.readFileSync('index.html','utf8');
   const fake = [
-    {appId:FALLBACK_IDS[0],title:'Test & <truck>',summary:'Description "quoted"',icon:'https://play-lh.googleusercontent.com/test',developerId:DEV_ID},
+    {appId:FALLBACK_IDS[0],title:'Test & <truck>',summary:'Sürüşü öğren<br>Dokuz eğitim dersi. BTS Truck Manager&#39;da &amp; test &lt;br&gt; ve daha fazlası.',icon:'https://play-lh.googleusercontent.com/test',developerId:DEV_ID},
     {appId:'com.redsun.testnew',title:'New <game>',summary:'A & B',icon:'javascript:alert(1)',developerId:DEV_ID}
   ];
   const r = updateHtml(html,fake,fake);
@@ -108,6 +150,12 @@ function selfTest() {
   assert.match(r.html,/com\.redsun\.testnew/);
   assert.match(r.html,/Test &amp; &lt;truck&gt;/);
   assert.ok(!r.html.includes('javascript:alert(1)'));
+  assert.match(r.html,/Sürüşü öğren\. Dokuz eğitim dersi\. BTS Truck Manager&#39;da &amp; test\. ve daha fazlası\./);
+  assert.ok(!r.html.includes('&lt;br&gt;') && !r.html.includes('&amp;#39;'));
+  assert.equal(clean('Merhaba&lt;br /&gt;BTS&#39;de &amp;amp; test'),"Merhaba. BTS'de & test");
+  assert.equal(clean('Bir <b>kelime</b> ve &#x15F;'), 'Bir kelime ve ş');
+  assert.ok(clean('uzun '.repeat(100)).length <= 220);
+  assert.ok(clean('uzun '.repeat(100)).endsWith('…'));
   assert.ok(r.html.includes(FALLBACK_IDS[1]) && r.html.includes(FALLBACK_IDS[2]));
   assert.ok(r.html.includes('redsungamedevelop@gmail.com'));
   assert.equal(updateHtml(r.html,fake,fake).html,r.html);
