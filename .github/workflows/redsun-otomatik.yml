@@ -1,0 +1,36 @@
+name: RedSun - Google Play otomatik guncelleme
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # UTC 07:17 = Türkiye 10:17
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: redsun-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: main
+      - name: Node.js hazirla
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Google Play oyunlarini kontrol et
