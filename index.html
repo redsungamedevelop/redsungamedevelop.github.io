@@ -1,197 +1,103 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redsun Game Develop</title>
-    <style>
-        /* Genel Sayfa Düzeni (Koyu Tema - Gözü Yormayan) */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #121212;
-            color: #e0e0e0;
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
-
-        /* Sayfa Ortasındaki Ana Kutu */
-        .container {
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 20px;
-            text-align: center;
-        }
-
-        /* Profil / Logo Alanı */
-        h1 {
-            color: #ffffff;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        p.subtitle {
-            color: #888888;
-            font-size: 1.1rem;
-            margin-top: 0;
-        }
-
-        /* Çizgi Bölücü */
-        hr {
-            border: 0;
-            height: 1  px;
-            background: #333333;
-            margin: 40px 0;
-        }
-
-        /* Oyunlar / Projeler Bölümü */
-        .section-title {
-            color: #ff4500; /* Tatlı bir kırmızı/turuncu tonu */
-            font-size: 1.5rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .game-card {
-            background: #1e1e1e;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
-            border: 1px solid #2d2d2d;
-            text-align: left;
-        }
-
-        .game-card h3 {
-            margin-top: 0;
-            color: #ffffff;
-        }
-
-        /* Butonlar ve Linkler */
-        .btn {
-            display: inline-block;
-            background-color: #ff4500;
-            color: #ffffff;
-            padding: 100px 20px;
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background 0.3s;
-        }
-
-        .btn:hover {
-            background-color: #ff6347;
-        }
-
-        /* Sosyal Medya / İletişim */
-        .social-links a {
-            color: #888888;
-            margin: 0 10px;
-            text-decoration: none;
-        }
-
-        .social-links a:hover {
-            color: #ffffff;
-        }
-
-        /* Destek Ol Butonu */
-        .btn-support {
-            display: inline-block;
-            background-color: #28a745; /* Güven veren tatlı bir yeşil */
-            color: #ffffff;
-            padding: 12px 24px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: background 0.3s;
-            margin-top: 10px;
-        }
-
-        .btn-support:hover {
-            background-color: #218838;
-        }
-        
-        .support-section {
-            background: #1a1a1a;
-            padding: 25px;
-            border-radius: 8px;
-            border: 1px dashed #28a745; /* Kesikli çizgilerle özel bir alan olduğunu belirtir */
-            margin: 30px 0;
-        }
-
-        /* YouTube Topluluk Alanı */
-        .community-section {
-            background: #1a1a1a;
-            padding: 25px;
-            border-radius: 8px;
-            border: 1px dashed #ff0000; /* YouTube kırmızısı kesikli çizgi */
-            margin: 30px 0;
-        }
-
-        .btn-community {
-            display: inline-block;
-            background-color: #ff0000; /* YouTube Kırmızısı */
-            color: #ffffff;
-            padding: 12px 24px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: background 0.3s;
-            margin-top: 10px;
-        }
-
-        .btn-community:hover {
-            background-color: #cc0000;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101015">
+<meta name="description" content="RedSun Game Develop — bağımsız Android oyun stüdyosu. Simülasyon ve bulmaca oyunlarımızı keşfet.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RedSun Game Develop | Android Oyunları">
+<meta property="og:description" content="Simülasyon ve bulmaca oyunlarımızı keşfet.">
+<meta property="og:url" content="https://redsungamedevelop.github.io/">
+<link rel="canonical" href="https://redsungamedevelop.github.io/">
+<title>RedSun Game Develop | Android Oyunları</title>
+<style>
+:root{color-scheme:dark;--bg:#101015;--surface:#17171e;--line:#2b2b35;--text:#f5f4f4;--muted:#b5b4bf;--red:#ff624c;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid #ffe1ac;outline-offset:4px}a,button{ -webkit-tap-highlight-color:transparent}p,h1,h2,h3{margin:0}p{color:var(--muted)}.wrap{max-width:var(--max);width:calc(100% - 56px);margin:auto}.header{position:sticky;top:0;z-index:5;background:#101015ec;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;min-height:77px;gap:22px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;line-height:1.1;letter-spacing:-.04em;font-size:21px}.brand small{display:block;font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:5px}.mark{flex:none;width:39px;height:39px;border-radius:50%;background:linear-gradient(150deg,#ffb663 0%,#ff5946 52%,#ae1b3e 100%);position:relative;overflow:hidden}.mark:after{content:"";position:absolute;left:0;right:0;top:53%;height:15%;background:var(--bg);box-shadow:0 8px var(--bg),0 16px var(--bg);transform:skewY(-7deg)}.navlinks{display:flex;align-items:center;gap:24px;color:var(--muted);font-weight:600;font-size:14px}.navlinks a:hover,.footlinks a:hover{color:var(--red)}.languages{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:9px}.languages button{background:none;color:var(--muted);border:0;border-radius:6px;padding:5px 9px;cursor:pointer;font-size:13px;font-weight:700}.languages button[aria-pressed=true]{background:#35343e;color:white}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 78% 55%,#4a1a26 0%,#20151c 33%,transparent 65%)}.hero-inner{min-height:475px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:32px;padding:69px 0 76px}.eyebrow{display:flex;align-items:center;gap:9px;color:#ff947c;font-size:13px;letter-spacing:.13em;font-weight:700;text-transform:uppercase;margin-bottom:16px}.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:#ff765f;box-shadow:0 0 12px #ff624c}.hero h1{font-size:clamp(46px,6.2vw,82px);font-weight:830;letter-spacing:-.064em;line-height:1.04;max-width:690px}.hero h1 span{color:var(--red);display:block}.hero p{font-size:18px;max-width:510px;margin:24px 0 29px}.actions{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;min-height:47px;padding:12px 20px;border-radius:9px;font-weight:750;line-height:1.25;transition:background .18s,transform .18s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--red);color:#180c0b}.primary:hover{background:#ff907b}.secondary{border-color:#45414a;background:#17171e;color:var(--text)}.secondary:hover{background:#292833}.sun-art{min-width:0;height:330px;position:relative;display:grid;place-items:center;isolation:isolate}.sun{height: min(290px,26vw);width:min(290px,26vw);border-radius:50%;position:absolute;background:linear-gradient(165deg,#ffd393 0%,#ff774c 38%,#dd2445 80%);box-shadow:0 0 100px #dc395041;overflow:hidden}.sun:after{content:"";position:absolute;left:0;right:0;top:57%;height:5%;background:#281521;box-shadow:0 14px #281521,0 32px #281521,0 52px #281521,0 74px #281521,0 96px #281521,0 121px #281521;transform:skewY(-8deg)}.orbit{position:absolute;width:99%;height:65%;border:1px solid #ff9c7b45;border-radius:50%;transform:rotate(-28deg);z-index:-1}.orbit.second{transform:rotate(35deg);width:86%;opacity:.6}.art-caption{position:absolute;bottom:2px;color:#d2a1a0;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.section{padding:72px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}.section-head h2,.contact h2{font-size:clamp(30px,4.2vw,43px);line-height:1.12;letter-spacing:-.045em}.section-head p{margin-top:9px}.textlink{font-weight:700;color:#ff907b;white-space:nowrap;font-size:14px}.textlink:hover{text-decoration:underline}.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.game{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}.game:hover{transform:translateY(-4px);border-color:#69606b}.cover{height:195px;position:relative;overflow:hidden;padding:21px;display:flex;flex-direction:column;justify-content:end;isolation:isolate}.cover:before,.cover:after{content:"";position:absolute;z-index:-1;pointer-events:none}.sim{background:linear-gradient(130deg,#151e2e,#263b50 52%,#bd6c43)}.sim:before{width:220px;height:220px;border:32px solid #f8bc6b37;border-radius:50%;top:-83px;right:-65px}.sim:after{width:190%;height:48%;bottom:-20%;left:-15%;transform:rotate(-20deg);background:repeating-linear-gradient(90deg,#111821 0 40px,#dcbf7e 40px 60px,#111821 60px 110px);border-top:21px solid #10151f;border-bottom:21px solid #10151f}.manager{background:linear-gradient(135deg,#1d2d2a,#306451,#619b71)}.manager:before{width:170px;height:170px;right:-23px;top:-18px;border:1px solid #d9f5cf6b;background:repeating-linear-gradient(0deg,transparent 0 21px,#d9f5cf36 21px 23px),repeating-linear-gradient(90deg,transparent 0 21px,#d9f5cf36 21px 23px);transform:rotate(-17deg)}.manager:after{right:14px;bottom:18px;width:125px;height:70px;background:linear-gradient(90deg,#ceeae733 0 48%,transparent 48% 51%,#ceeae733 51% 100%);border-radius:10px;transform:rotate(-9deg)}.maze{background:linear-gradient(140deg,#373455,#57518b,#9b79a8)}.maze:before{width:165px;height:165px;right:2px;top:10px;background:repeating-linear-gradient(0deg,transparent 0 35px,#fddfca31 35px 39px),repeating-linear-gradient(90deg,transparent 0 35px,#fddfca31 35px 39px);transform:rotate(-12deg);border-radius:25px}.maze:after{width:80px;height:80px;top:15px;right:22px;border:8px solid #f6ddd26e;border-radius:20px;transform:rotate(32deg)}.cover-title{font-size:clamp(30px,3.8vw,48px);font-weight:900;line-height:.98;letter-spacing:-.06em;text-shadow:0 2px 15px #101015a0}.cover-title small{font-size:15px;letter-spacing:.12em;display:block;margin-top:7px;font-weight:750;text-transform:uppercase}.game-body{padding:23px;flex:1;display:flex;flex-direction:column;gap:12px}.tag{font-size:12px;color:#c7c3d0;font-weight:700}.game h3{font-size:22px;line-height:1.2;letter-spacing:-.035em}.game p{font-size:15px;flex:1;min-height:70px}.play{margin-top:8px;width:100%;background:#f1efed;color:#151419}.play:hover{background:white}.triangle{font-size:18px}.community{border-top:1px solid var(--line);background:#14141a}.social-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.social{display:flex;flex-direction:column;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:22px;gap:10px}.social h3{font-size:20px}.social p{font-size:14px;flex:1}.social .textlink{margin-top:8px}.social-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font-size:21px;font-weight:850}.reddit{background:#ff501d;color:white}.youtube{background:#e92b32;color:white}.shop{background:#535267;color:white}.contact{padding:40px;background:linear-gradient(130deg,#24202a,#191a21);border:1px solid var(--line);border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:28px}.contact p{margin-top:12px;max-width:620px}.contact a{overflow-wrap:anywhere}.footer{border-top:1px solid var(--line);padding:27px 0;color:var(--muted);font-size:13px}.footrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.footlinks{display:flex;flex-wrap:wrap;gap:18px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#111;z-index:30;padding:10px}
+@media(max-width:850px){.nav{flex-wrap:wrap;gap:12px;padding:15px 0}.navlinks{order:3;width:100%;justify-content:space-between;gap:10px}.hero-inner{min-height:auto;padding:55px 0;grid-template-columns:1fr .65fr;gap:12px}.hero h1{font-size:clamp(43px,7vw,65px)}.sun-art{height:250px}.games{grid-template-columns:repeat(2,minmax(0,1fr))}.social-grid{grid-template-columns:1fr}.social{flex-direction:column}.contact{flex-direction:column;align-items:flex-start}.section{padding:54px 0}html{scroll-padding-top:130px}}
+@media(max-width:550px){.wrap{width:calc(100% - 32px)}.hero-inner{display:block;padding:45px 0 32px}.hero h1{font-size:49px}.hero p{font-size:16px}.sun-art{height:205px;margin-top:20px;max-width:300px;margin-inline:auto}.sun{width:175px;height:175px}.art-caption{bottom:0;font-size:9px}.section-head{display:block}.section-head .textlink{display:inline-block;margin-top:12px}.games{grid-template-columns:1fr}.cover{height:175px}.cover-title{font-size:42px}.game p{min-height:auto}.contact{padding:24px}.navlinks{font-size:13px}.brand{font-size:19px}.btn{padding:12px 16px}.footlinks{gap:12px}.section{padding:45px 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-
-    <div class="container">
-        <h1>Redsun Game Develop</h1>
-        <p class="subtitle">Bağımsız Oyun Geliştirme Stüdyosu</p>
-        
-        <hr>
-
-        <h2 class="section-title">Oyunlarımız</h2>
-
-        <div class="game-card">
-            <h3>BTS Truck Manager</h3>
-            <p>Lojistik şirketini kur, kamyon filonu büyüt ve teslimatlarını yönet!
-               BTS Truck Manager'da taşımacılık kariyerine başla, teslimatlardan kazanç elde et ve 
-               kendi kamyon filonu oluştur. İşlerini seç, araçlarını görevlendir ve şirketinin büyümesine yön ver.</p>
-            <a href="https://play.google.com/store/apps/details?id=com.redsun.btstruckmanager&pcampaignid=web_share" class="btn">Google Play'de İndir</a>
-        </div>
-
-       
-        
-
-        <div class="community-section">
-            <h2 class="section-title" style="color: #ff0000;">YouTube Topluluğumuza Katılın!</h2>
-            <p>Oyunlarımız hakkındaki son gelişmelerden haberdar olmak,  topluluğumuzun bir parçası olmak için YouTube kanalımıza abone olun ve topluluk sekmesini takip edin.</p>
-            <a href="https://youtube.com/@redsungame/community?si=ml2DqfPYS-qIcxXy" class="btn-community" target="_blank">Topluluğa Göz At</a>
-        </div>
-
-        <!-- Destek Alanı -->
-        <div class="support-section">
-            <h2 class="section-title" style="color: #28a745;">Bize Destek Olmak için</h2>
-            <p>Geliştirdiğimiz projeleri desteklemek ve bize katkıda bulunmak için satış sayfamızı ziyaret edebilirsiniz.</p>
-            <!-- href="#" kısmındaki # işaretini silip kendi satış sayfanızın linkini yapıştırın -->
-            <a href="https://www.shopier.com/buttonboxins/48902047" class="btn-support" target="_blank">Mağazayı Ziyaret Et</a>
-        </div>
-
-        <hr>
-
-        <h2 class="section-title">İletişim</h2>
-        <p>Bizimle iletişime geçmek veya projelerimizi takip etmek için: redsungamedevelop@gmail.com</p>
-        <div class="social-links">
-            <a href="https://play.google.com/store/apps/dev?id=7267278986585366626">Google Play</a> | 
-            <a href="https://youtube.com/@redsungame?si=JJkaNSuRt0QhQrtw">YouTube</a> | 
-            <a href="mailto:redsungamedevelop@gmail.com">E-posta</a>
-        </div>
+<a class="skip" href="#main" data-tr="İçeriğe geç" data-en="Skip to content">İçeriğe geç</a>
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="#main" aria-label="RedSun Game Develop"><span class="mark" aria-hidden="true"></span><span>RedSun<small>Game Develop</small></span></a>
+    <nav class="navlinks" aria-label="Navigation">
+      <a href="#games" data-tr="Oyunlar" data-en="Games">Oyunlar</a>
+      <a href="#community" data-tr="Topluluk" data-en="Community">Topluluk</a>
+      <a href="#about" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
+      <a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a>
+    </nav>
+    <div class="languages" aria-label="Language"><button type="button" data-lang="tr" aria-pressed="true" aria-label="Türkçe">TR</button><button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button></div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow" data-tr="Bağımsız oyun stüdyosu" data-en="Independent game studio">Bağımsız oyun stüdyosu</div>
+        <h1><span style="color:inherit" data-tr="Yeni dünyalar." data-en="New worlds.">Yeni dünyalar.</span><span data-tr="Yeni oyunlar." data-en="New games.">Yeni oyunlar.</span></h1>
+        <p data-tr="RedSun Game Develop olarak Android için simülasyon ve bulmaca oyunları geliştiriyoruz. Oyunlarımızı keşfet, topluluğumuza katıl." data-en="At RedSun Game Develop, we create simulation and puzzle games for Android. Discover our games and join our community.">RedSun Game Develop olarak Android için simülasyon ve bulmaca oyunları geliştiriyoruz. Oyunlarımızı keşfet, topluluğumuza katıl.</p>
+        <div class="actions"><a class="btn primary" href="#games" data-tr="Oyunları keşfet ↓" data-en="Explore games ↓">Oyunları keşfet ↓</a><a class="btn secondary" href="https://www.reddit.com/u/redsungame/s/XhVGXGxvmj" target="_blank" rel="noopener noreferrer" data-tr="Reddit'te takip et ↗" data-en="Follow on Reddit ↗">Reddit'te takip et ↗</a></div>
+      </div>
+      <div class="sun-art" aria-hidden="true"><div class="orbit"></div><div class="orbit second"></div><div class="sun"></div><div class="art-caption">REDSUN GAME DEVELOP</div></div>
     </div>
+  </section>
 
+  <section class="section wrap" id="games">
+    <div class="section-head"><div><h2 data-tr="Oyunlarımız" data-en="Our games">Oyunlarımız</h2><p data-tr="Google Play'de yayında olan Android oyunlarımız." data-en="Our Android games available on Google Play.">Google Play'de yayında olan Android oyunlarımız.</p></div><a class="textlink" href="https://play.google.com/store/apps/dev?id=7267278986585366626" target="_blank" rel="noopener noreferrer" data-tr="Tüm oyunlar ↗" data-en="All games ↗">Tüm oyunlar ↗</a></div>
+    <!-- Yeni oyun eklemek için bir article.game bloğunu kopyalayın ve içeriğini güncelleyin. -->
+    <div class="games">
+      <article class="game">
+        <div class="cover sim" aria-hidden="true"><div class="cover-title">BTS2<small>Truck Simulator</small></div></div>
+        <div class="game-body"><div class="tag" data-tr="Simülasyon · Android" data-en="Simulation · Android">Simülasyon · Android</div><h3>BTS2 Truck Simulator</h3><p data-tr="Kamyonunun direksiyonuna geç, yüklerini taşı ve taşımacılık dünyasını keşfet." data-en="Get behind the wheel, transport cargo and explore the world of trucking.">Kamyonunun direksiyonuna geç, yüklerini taşı ve taşımacılık dünyasını keşfet.</p><a class="btn play" href="https://play.google.com/store/apps/details?id=com.redsun.bts2trucksimulator" rel="noopener noreferrer" target="_blank"><span class="triangle" aria-hidden="true">▶</span><span data-tr="Google Play'de incele" data-en="View on Google Play">Google Play'de incele</span></a></div>
+      </article>
+      <article class="game">
+        <div class="cover manager" aria-hidden="true"><div class="cover-title">BTS<small>Truck Management</small></div></div>
+        <div class="game-body"><div class="tag" data-tr="Simülasyon · Yönetim · Android" data-en="Simulation · Management · Android">Simülasyon · Yönetim · Android</div><h3>BTS Truck Simulator</h3><p data-tr="Kendi lojistik şirketini kur, araç filonu büyüt, teslimatlarını yönet ve taşımacılık kariyerini geliştir." data-en="Build your logistics company, expand your fleet, manage deliveries and grow your trucking career.">Kendi lojistik şirketini kur, araç filonu büyüt, teslimatlarını yönet ve taşımacılık kariyerini geliştir.</p><a class="btn play" href="https://play.google.com/store/apps/details?id=com.redsun.btstruckmanager" rel="noopener noreferrer" target="_blank"><span class="triangle" aria-hidden="true">▶</span><span data-tr="Google Play'de incele" data-en="View on Google Play">Google Play'de incele</span></a></div>
+      </article>
+      <article class="game">
+        <div class="cover maze" aria-hidden="true"><div class="cover-title">MAZE B<small>Puzzle</small></div></div>
+        <div class="game-body"><div class="tag" data-tr="Bulmaca · Mantık · Android" data-en="Puzzle · Logic · Android">Bulmaca · Mantık · Android</div><h3>Maze B</h3><p data-tr="Doğru hamleleri planla, okları doğru sırayla hareket ettir ve mantık bulmacalarını çöz." data-en="Plan your moves, move arrows in the right order and solve logic puzzles.">Doğru hamleleri planla, okları doğru sırayla hareket ettir ve mantık bulmacalarını çöz.</p><a class="btn play" href="https://play.google.com/store/apps/details?id=com.redsun.mazeb" rel="noopener noreferrer" target="_blank"><span class="triangle" aria-hidden="true">▶</span><span data-tr="Google Play'de incele" data-en="View on Google Play">Google Play'de incele</span></a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section community" id="community"><div class="wrap">
+    <div class="section-head"><div><h2 data-tr="Topluluğumuza katıl" data-en="Join our community">Topluluğumuza katıl</h2><p data-tr="Geliştirme sürecimizi takip et ve görüşlerini bizimle paylaş." data-en="Follow our development journey and share your feedback.">Geliştirme sürecimizi takip et ve görüşlerini bizimle paylaş.</p></div></div>
+    <div class="social-grid">
+      <article class="social"><div class="social-icon reddit" aria-hidden="true">r/</div><h3>Reddit</h3><p data-tr="Oyunlarımız ve yeni projelerimiz hakkında paylaşımları takip et." data-en="Follow posts about our games and upcoming projects.">Oyunlarımız ve yeni projelerimiz hakkında paylaşımları takip et.</p><a class="textlink" href="https://www.reddit.com/u/redsungame/s/XhVGXGxvmj" target="_blank" rel="noopener noreferrer">u/redsungame ↗</a></article>
+      <article class="social"><div class="social-icon youtube" aria-hidden="true">▶</div><h3>YouTube</h3><p data-tr="Kanalımızı ve oyunlarla ilgili topluluk paylaşımlarımızı keşfet." data-en="Explore our channel and game-related community posts.">Kanalımızı ve oyunlarla ilgili topluluk paylaşımlarımızı keşfet.</p><a class="textlink" href="https://www.youtube.com/@redsungame" target="_blank" rel="noopener noreferrer" data-tr="Kanalı ziyaret et ↗" data-en="Visit channel ↗">Kanalı ziyaret et ↗</a><a class="textlink" href="https://www.youtube.com/@redsungame/community?si=ml2DqfPYS-qIcxXy" target="_blank" rel="noopener noreferrer" data-tr="Topluluk sekmesi ↗" data-en="Community tab ↗">Topluluk sekmesi ↗</a></article>
+      <article class="social"><div class="social-icon shop" aria-hidden="true">S</div><h3>Shopier</h3><p data-tr="Projelerimizi desteklemek için satış sayfamızı ziyaret edebilirsin." data-en="Visit our store if you'd like to support our projects.">Projelerimizi desteklemek için satış sayfamızı ziyaret edebilirsin.</p><a class="textlink" href="https://www.shopier.com/buttonboxins/48902047" target="_blank" rel="noopener noreferrer" data-tr="Mağazayı ziyaret et ↗" data-en="Visit store ↗">Mağazayı ziyaret et ↗</a></article>
+    </div>
+  </div></section>
+  <section class="section wrap" id="about">
+    <div class="contact"><div><h2 data-tr="RedSun Game Develop hakkında" data-en="About RedSun Game Develop">RedSun Game Develop hakkında</h2><p data-tr="Mobil oyunlar geliştiren bağımsız bir stüdyoyuz. Amacımız, farklı türlerde erişilebilir ve keyifli oyun deneyimleri sunmak. Öneriler, geri bildirimler ve iş birliği için bizimle iletişime geçebilirsin." data-en="We are an independent mobile game studio. Our goal is to create accessible and enjoyable gaming experiences across different genres. Contact us for suggestions, feedback or collaboration.">Mobil oyunlar geliştiren bağımsız bir stüdyoyuz. Amacımız, farklı türlerde erişilebilir ve keyifli oyun deneyimleri sunmak. Öneriler, geri bildirimler ve iş birliği için bizimle iletişime geçebilirsin.</p><p id="contact"><a href="mailto:redsungamedevelop@gmail.com">redsungamedevelop@gmail.com</a></p></div><a class="btn primary" href="mailto:redsungamedevelop@gmail.com" data-tr="E-posta gönder" data-en="Send email">E-posta gönder</a></div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap footrow"><span>© <span id="year">2026</span> RedSun Game Develop. <span data-tr="Tüm hakları saklıdır." data-en="All rights reserved.">Tüm hakları saklıdır.</span></span><div class="footlinks"><a href="https://play.google.com/store/apps/dev?id=7267278986585366626" target="_blank" rel="noopener noreferrer">Google Play</a><a href="https://www.reddit.com/u/redsungame/s/XhVGXGxvmj" target="_blank" rel="noopener noreferrer">Reddit</a><a href="https://www.youtube.com/@redsungame" target="_blank" rel="noopener noreferrer">YouTube</a><a href="mailto:redsungamedevelop@gmail.com" data-tr="E-posta" data-en="Email">E-posta</a></div></div></footer>
+<script>
+(function(){
+  const buttons = document.querySelectorAll('[data-lang]');
+  function changeLanguage(lang) {
+    lang = lang === 'en' ? 'en' : 'tr';
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-tr][data-en]').forEach(el => {el.textContent = el.dataset[lang];});
+    buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang)));
+    document.title = lang === 'en' ? 'RedSun Game Develop | Android Games' : 'RedSun Game Develop | Android Oyunları';
+    document.querySelector('meta[name="description"]').content = lang === 'en' ? 'RedSun Game Develop — independent Android game studio. Discover our simulation and puzzle games.' : 'RedSun Game Develop — bağımsız Android oyun stüdyosu. Simülasyon ve bulmaca oyunlarımızı keşfet.';
+    try { localStorage.setItem('redsun-language', lang); } catch(e) {}
+  }
+  buttons.forEach(btn => btn.addEventListener('click', () => changeLanguage(btn.dataset.lang)));
+  let saved = null;
+  try { saved = localStorage.getItem('redsun-language'); } catch(e) {}
+  changeLanguage(saved === 'en' || saved === 'tr' ? saved : 'tr');
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
