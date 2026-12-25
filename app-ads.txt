@@ -1,3 +1,4 @@
+google.com, pub-5844580768083077, DIRECT, f08c47fec0942fa0
 verve.com, 1008379, RESELLER, 0c8f5958fc2d6270
 zetaglobal.net, 525, RESELLER
 copper6.com, 766114, RESELLER
