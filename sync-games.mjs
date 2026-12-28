@@ -1,11 +1,14 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import os from 'node:os';
+import path from 'node:path';
 
 const DEV_ID = '7267278986585366626';
 const FALLBACK_IDS = [
   'com.redsun.bts2trucksimulator',
   'com.redsun.btstruckmanager',
-  'com.redsun.mazeb'
+  'com.redsun.mazeb',
+  'com.redsun.rackivo'
 ];
 const validId = id => typeof id === 'string' && /^[a-zA-Z][a-zA-Z0-9_]*(?:\.[a-zA-Z0-9_]+)+$/.test(id);
 // Google Play can return HTML, HTML entities, or entities escaped twice.
@@ -147,7 +150,49 @@ async function fetchList(gplay,lang,country) {
     return [];
   }
 }
-function selfTest() {
+// Optional detail enrichment: an unavailable app or locale never erases cached content.
+async function enrichDetails(gplay, result, tr, en, filename = 'game-details.json') {
+  const deadline = Date.now() + 120_000;
+  const cached = fs.existsSync(filename) ? JSON.parse(fs.readFileSync(filename, 'utf8')) : {};
+  if (!cached || typeof cached !== 'object' || Array.isArray(cached)) throw new Error('Gecersiz detay onbellegi');
+  const found = new Set([...tr, ...en].map(a => a.appId));
+  const ids = [...result.html.matchAll(/<article class="game">[\s\S]*?<\/article>/g)].map(m => idFromCard(m[0]));
+  const next = {};
+  for (const id of ids) {
+    const previous = cached[id] || {};
+    next[id] = {...previous};
+    if (!found.has(id)) continue;
+    for (const [lang,country] of [['tr','tr'],['en','us']]) {
+      if (Date.now() >= deadline) break;
+      let timer;
+      try {
+        const app = await Promise.race([
+          gplay.app({appId:id,lang,country,throttle:1,requestOptions:{timeout:{request:7000},retry:{limit:0}}}),
+          new Promise((_,reject) => { timer = setTimeout(() => reject(new Error('timeout')), 8000); })
+        ]);
+        if (app?.appId !== id || (/^\d+$/.test(String(app.developerId ?? '')) && String(app.developerId) !== DEV_ID)) continue;
+        const description = clean(app.description, 4000);
+        const screenshots = (Array.isArray(app.screenshots) ? app.screenshots : []).map(safeIcon).filter(Boolean).slice(0,6);
+        if (description) next[id][lang] = {description, screenshots: screenshots.length ? screenshots : (previous[lang]?.screenshots || [])};
+      } catch {
+        console.warn(`::warning::${id} ${lang} detaylari okunamadi; onbellek korunuyor.`);
+      } finally { clearTimeout(timer); }
+    }
+    // Google Play sometimes returns the same fallback locale twice.
+    // Preserve known translations instead of replacing them with duplicates.
+    if (next[id].tr?.description && next[id].tr.description === next[id].en?.description &&
+        previous.tr?.description && previous.en?.description && previous.tr.description !== previous.en.description) {
+      const same = next[id].tr.description;
+      const keep = lang => ({...previous[lang],screenshots:next[id][lang]?.screenshots || previous[lang].screenshots || []});
+      if (same === previous.en.description) next[id].tr = keep('tr');
+      else if (same === previous.tr.description) next[id].en = keep('en');
+      else { next[id].tr = keep('tr'); next[id].en = keep('en'); }
+    }
+  }
+  const json = JSON.stringify(next, null, 2) + '\n';
+  if (!fs.existsSync(filename) || fs.readFileSync(filename,'utf8') !== json) fs.writeFileSync(filename,json,'utf8');
+}
+async function selfTest() {
   const html = fs.readFileSync('index.html','utf8');
   const fake = [
     {appId:FALLBACK_IDS[0],title:'Test & <truck>',summary:'Sürüşü öğren<br>Dokuz eğitim dersi. BTS Truck Manager&#39;da &amp; test &lt;br&gt; ve daha fazlası.',icon:'https://play-lh.googleusercontent.com/test',developerId:DEV_ID},
@@ -174,10 +219,23 @@ function selfTest() {
   assert.throws(() => updateHtml(html,[],[]));
   assert.throws(() => updateHtml(html,[{appId:'com.unrelated.app',title:'Other'}],[]));
   assert.equal(safeIcon('https://googleusercontent.com.evil.example/x'),'');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),'redsun-details-'));
+  try {
+    const file = path.join(dir,'cache.json');
+    const id = FALLBACK_IDS[0];
+    const seed = {[id]:{tr:{description:'Türkçe önceki',screenshots:[]},en:{description:'English previous',screenshots:[]}}};
+    fs.writeFileSync(file,JSON.stringify(seed));
+    await enrichDetails({app:async()=>{throw new Error('offline');}},r,[fake[0]],[],file);
+    assert.deepEqual(JSON.parse(fs.readFileSync(file))[id],seed[id]);
+    await enrichDetails({app:async({appId,lang})=>({appId,developerId:DEV_ID,description:lang==='tr'?'Yeni bilgi':'New information',screenshots:['https://play-lh.googleusercontent.com/valid','javascript:alert(1)']})},r,[fake[0]],[],file);
+    const saved=JSON.parse(fs.readFileSync(file))[id];
+    assert.equal(saved.en.description,'New information');
+    assert.equal(saved.en.screenshots.length,1);
+  } finally { fs.rmSync(dir,{recursive:true,force:true}); }
   console.log('Kendi kendine test: PASSED');
 }
 if (process.argv.includes('--self-test')) {
-  selfTest();
+  await selfTest();
 } else {
   const {default:gplay} = await import('google-play-scraper');
   const tr = await fetchList(gplay,'tr','tr');
@@ -187,6 +245,7 @@ if (process.argv.includes('--self-test')) {
   const mergedEN = [...new Map([...extra,...en].map(a=>[a.appId,a])).values()];
   const original = fs.readFileSync('index.html','utf8');
   const result = updateHtml(original,tr,mergedEN);
+  await enrichDetails(gplay,result,tr,mergedEN);
   if (result.html !== original) fs.writeFileSync('index.html',result.html,'utf8');
   console.log(`Google Play: ${result.found} oyun bulundu; toplam ${result.retained} kart; yeni: ${result.added.join(', ') || 'yok'}`);
 }

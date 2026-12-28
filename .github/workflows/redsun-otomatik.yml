@@ -17,7 +17,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: write
       pages: read
@@ -37,21 +37,39 @@ jobs:
 
       - name: Hata durumunda eski siteyi koru
         if: steps.sync.outcome == 'failure'
-        run: git restore -- index.html
+        run: |
+          git restore -- index.html
+          if git ls-files --error-unmatch game-details.json >/dev/null 2>&1; then
+            git restore -- game-details.json
+          else
+            rm -f game-details.json
+          fi
+
+      - name: SEO sayfalarini dogrula ve olustur
+        run: |
+          node sync-games.mjs --self-test
+          node generate-seo.mjs --self-test
+          node generate-seo.mjs
 
       - name: GitHub kullanicisini ayarla
-        if: steps.sync.outcome == 'success'
         run: git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Oyun degisikliklerini kaydet
-        if: steps.sync.outcome == 'success'
-        run: 'if ! git diff --quiet -- index.html; then git add index.html && git commit -m "Google Play oyun listesini guncelle" && git push origin HEAD:main; else echo "Degisiklik yok"; fi'
+        run: |
+          git add -- index.html sitemap.xml games/
+          if [ -f game-details.json ]; then git add -- game-details.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Google Play oyun listesini ve SEO sayfalarini guncelle"
+            git push origin HEAD:main
+          else
+            echo "Degisiklik yok"
+          fi
 
       - name: Pages ayarlari
         uses: actions/configure-pages@v5
 
       - name: Siteyi hazirla
-        run: mkdir -p "$RUNNER_TEMP/redsun-site" && git archive HEAD | tar -x -C "$RUNNER_TEMP/redsun-site" && rm -rf "$RUNNER_TEMP/redsun-site/.github" && rm -f "$RUNNER_TEMP/redsun-site/sync-games.mjs"
+        run: mkdir -p "$RUNNER_TEMP/redsun-site" && git archive HEAD | tar -x -C "$RUNNER_TEMP/redsun-site" && rm -rf "$RUNNER_TEMP/redsun-site/.github" && rm -f "$RUNNER_TEMP/redsun-site/sync-games.mjs" "$RUNNER_TEMP/redsun-site/generate-seo.mjs" "$RUNNER_TEMP/redsun-site/game-details.json" "$RUNNER_TEMP/redsun-site/README.md"
 
       - name: Site paketini yukle
         uses: actions/upload-pages-artifact@v4

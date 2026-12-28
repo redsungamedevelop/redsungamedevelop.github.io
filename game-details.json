@@ -1,0 +1,72 @@
+{
+  "com.redsun.bts2trucksimulator": {
+    "tr": {
+      "description": "Sürüşü öğren. Dokuz eğitim dersinde çekiciyi kullanmayı, dorse bağlamayı ve geri manevrayla park etmeyi öğren. Direksiyon veya yön tuşlarıyla oyna ve kontrol hassasiyetini kendine göre ayarla.",
+      "screenshots": []
+    },
+    "en": {
+      "description": "Learn to drive. In nine training lessons, learn to operate a tractor unit, attach a trailer and reverse into a parking space. Play with the steering wheel or directional buttons and adjust the control sensitivity.",
+      "screenshots": []
+    }
+  },
+  "com.redsun.btstruckmanager": {
+    "tr": {
+      "description": "Kendi lojistik şirketini kurmaya hazır mısın? BTS Truck Manager'da taşımacılık kariyerine başla, teslimatlardan kazanç elde et ve kendi kamyon filonu oluştur.",
+      "screenshots": []
+    },
+    "en": {
+      "description": "Ready to start your own logistics company? Begin your transport career, earn money from deliveries and build your own truck fleet in BTS Truck Manager.",
+      "screenshots": []
+    }
+  },
+  "com.redsun.mazeb": {
+    "tr": {
+      "description": "Her okun bir çıkış yolu var. Peki önce hangisini hareket ettirmelisin? Ok Kaçış, iç içe geçen okların yollarını açarak tahtayı temizlediğin bir mantık ve bulmaca oyunudur.",
+      "screenshots": []
+    },
+    "en": {
+      "description": "Every arrow has a way out. Which one should you move first? Clear the board by opening paths for interlocking arrows in this logic puzzle.",
+      "screenshots": []
+    }
+  },
+  "com.redsun.catflex": {
+    "tr": {
+      "description": "Catflex, sevimli kedi taşlarıyla oynanan bir blok bulmaca oyunu. Taşları 8×8 tahtaya sürükle, sonraki hamlene yer aç ve iki farklı oyun modunda kendi hızında oyna. Klasik Mod.",
+      "screenshots": []
+    },
+    "en": {
+      "description": "Catflex is a block puzzle with cute cat tiles. Drag tiles onto an 8×8 board, make room for your next move and play at your own pace in two game modes.",
+      "screenshots": []
+    }
+  },
+  "com.redsun.rackivo": {
+    "tr": {
+      "description": "RACKIVO, küçük bir depo çekicisini yönettiğin bir rota bulmacası. Parmağını kaydır, koridorlardaki kasaları topla ve onları doğru renkteki teslimat kapısına götür.",
+      "screenshots": []
+    },
+    "en": {
+      "description": "RACKIVO is a route puzzle where you control a small warehouse tug. Swipe to collect crates in the aisles and take them to the delivery gate of the correct color.",
+      "screenshots": []
+    }
+  },
+  "com.redsun.ziqat": {
+    "tr": {
+      "description": "Forest Paint, orman temalı bir labirent bulmacası. Parmağını kaydırarak ilerle, geçtiğin kareleri boya ve bölümdeki tüm boyanabilir kareleri renklendir. Bir sonraki hamleni yapmadan önce labirente göz at.",
+      "screenshots": []
+    },
+    "en": {
+      "description": "Forest Paint is a forest-themed maze puzzle. Swipe to move, paint the squares you pass and color every paintable square in each level. Check the maze before making your next move.",
+      "screenshots": []
+    }
+  },
+  "com.redsun.basketivo": {
+    "tr": {
+      "description": "Basketivo, renkli market ürünlerini sıraladığın bir bulmaca macerası. Renkli ürünlerle, zorlu bulmacalarla ve keyifli eşleşmelerle dolu bir süpermarkete adım at.",
+      "screenshots": []
+    },
+    "en": {
+      "description": "🛒 Welcome to Basketivo – A Colorful Grocery Sorting Adventure! Step into a vibrant supermarket filled with colorful groceries, challenging puzzles and satisfying matches.",
+      "screenshots": []
+    }
+  }
+}

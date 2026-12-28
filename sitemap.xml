@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://redsungamedevelop.github.io/</loc>
-  </url>
+  <url><loc>https://redsungamedevelop.github.io/</loc></url>
+  <url><loc>https://redsungamedevelop.github.io/games/com.redsun.bts2trucksimulator.html</loc></url>
+  <url><loc>https://redsungamedevelop.github.io/games/com.redsun.bts2trucksimulator-en.html</loc></url>
+  <url><loc>https://redsungamedevelop.github.io/games/com.redsun.btstruckmanager.html</loc></url>
+  <url><loc>https://redsungamedevelop.github.io/games/com.redsun.btstruckmanager-en.html</loc></url>
+  <url><loc>https://redsungamedevelop.github.io/games/com.redsun.mazeb.html</loc></url>
+  <url><loc>https://redsungamedevelop.github.io/games/com.redsun.mazeb-en.html</loc></url>
+  <url><loc>https://redsungamedevelop.github.io/games/com.redsun.catflex.html</loc></url>
+  <url><loc>https://redsungamedevelop.github.io/games/com.redsun.catflex-en.html</loc></url>
+  <url><loc>https://redsungamedevelop.github.io/games/com.redsun.rackivo.html</loc></url>
+  <url><loc>https://redsungamedevelop.github.io/games/com.redsun.rackivo-en.html</loc></url>
+  <url><loc>https://redsungamedevelop.github.io/games/com.redsun.ziqat.html</loc></url>
+  <url><loc>https://redsungamedevelop.github.io/games/com.redsun.ziqat-en.html</loc></url>
+  <url><loc>https://redsungamedevelop.github.io/games/com.redsun.basketivo.html</loc></url>
+  <url><loc>https://redsungamedevelop.github.io/games/com.redsun.basketivo-en.html</loc></url>
 </urlset>
