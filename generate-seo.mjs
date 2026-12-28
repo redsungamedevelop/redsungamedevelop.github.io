@@ -31,6 +31,57 @@ function localized(card, tag, fallback='') {
   const get = lang => unesc(opening.match(new RegExp('data-'+lang+'="([^"]*)"'))?.[1] || m?.[1] || fallback);
   return {tr:normalize(get('tr')),en:normalize(get('en'))};
 }
+// Keep editorial card copy independent of Google Play's sometimes duplicated locale summaries.
+const cardCopy = {
+  'com.redsun.bts2trucksimulator': {
+    tr:'Dokuz eğitim dersinde çekici sürmeyi, dorse bağlamayı ve geri manevrayla park etmeyi öğren. İstanbul’da farklı yükleri taşı ve kendi çekicini satın al.',
+    en:'Learn truck driving, trailer coupling and reverse parking in nine training lessons. Haul different cargoes in Istanbul and buy your own tractor.'},
+  'com.redsun.btstruckmanager': {
+    tr:'Kendi lojistik şirketini kur. Teslimatları yönet, sürücüler kirala, kamyon filonu büyüt ve yeni bölgelere açıl.',
+    en:'Build your own logistics company. Manage deliveries, hire drivers, grow your truck fleet and expand into new regions.'},
+  'com.redsun.mazeb': {
+    tr:'İç içe geçmiş okların çıkış yollarını doğru sırayla aç. Mantığını kullan, tahtayı temizle ve zorlu bulmacaları çöz.',
+    en:'Free interlocking arrows in the right order. Use logic to clear the board and solve challenging puzzles.'},
+  'com.redsun.catflex': {
+    tr:'Sevimli kedi taşlarını 8×8 tahtaya yerleştir. Satırları ve sütunları temizle, sonraki hamlene yer aç ve kendi hızında oyna.',
+    en:'Place cute cat-shaped tiles on an 8×8 board. Clear rows and columns, make room for your next move and play at your own pace.'},
+  'com.redsun.rackivo': {
+    tr:'Küçük bir depo çekicisini yönlendir. Koridorlardaki kasaları topla, rotanı planla ve doğru renkteki teslimat kapısına ulaş.',
+    en:'Guide a small warehouse tug. Collect crates in the aisles, plan your route and reach the delivery gate of the matching color.'},
+  'com.redsun.ziqat': {
+    tr:'Orman temalı labirentlerde kaydırarak hareket et. Geçtiğin kareleri boya ve tüm boyanabilir alanları tamamlamak için rotanı planla.',
+    en:'Swipe through forest-themed mazes. Paint the squares you pass and plan your route to color every paintable area.'},
+  'com.redsun.basketivo': {
+    tr:'Renkli bir süpermarkette market ürünlerini sırala ve eşleştir. Zorlu bulmacaları çöz, rafları düzenle ve keyifli eşleşmeler yap.',
+    en:'Sort and match colorful groceries in a vibrant supermarket. Solve challenging puzzles and enjoy satisfying matches.'}
+};
+const fallbackCard = {
+  tr:'Oyun hakkında daha fazla bilgi için Google Play veya oyun detayları sayfasını incele.',
+  en:'Explore the game details or visit Google Play for more information.'
+};
+function looksLocalized(s, lang) {
+  // Conservative check for unsolicited store data: use neutral copy instead of a wrong-language paragraph.
+  const tr = (s.match(/\b(?:bir|ve|ile|için|oyun|oyunu|kendi|daha|olan|her|doğru|başla|yap|senin)\b/gi)||[]).length + (/[çğıöşüÇĞİÖŞÜ]/.test(s)?2:0);
+  const en = (s.match(/\b(?:the|and|your|you|with|game|play|to|of|in|each|from|build|solve|collect)\b/gi)||[]).length;
+  return lang==='tr' ? tr>=2 && tr>en : en>=2 && en>tr;
+}
+function shortCard(s) {
+  if (s.length <= 220) return s;
+  const chunk=s.slice(0,219), cut=chunk.lastIndexOf(' ');
+  return (cut>120?chunk.slice(0,cut):chunk)+'…';
+}
+function sourceSummary(card) {
+  const p=card.match(/<p\b[^>]*>/)?.[0]||'';
+  if (p.includes('data-source-tr=') && p.includes('data-source-en=')) {
+    return Object.fromEntries(['tr','en'].map(lang=>[lang,normalize(unesc(p.match(new RegExp('data-source-'+lang+'="([^"]*)"'))?.[1]||''))]));
+  }
+  return localized(card,'p');
+}
+function cardDescription(id, desc, summary) {
+  if (Object.hasOwn(cardCopy,id)) return cardCopy[id];
+  return Object.fromEntries(['tr','en'].map(lang=>[lang,shortCard([desc[lang],summary[lang]].find(s=>looksLocalized(s,lang))||fallbackCard[lang])]));
+}
+
 function cardsFrom(html, details) {
   const region = [...html.matchAll(/(<div class="games">)([\s\S]*?)(\s*<\/div>\s*<\/section>)/g)];
   if (region.length !== 1) throw new Error('Oyun karti alani degismis.');
@@ -42,7 +93,7 @@ function cardsFrom(html, details) {
     const id = card.match(/play\.google\.com\/store\/apps\/details\?id=([\w.]+)/)?.[1] || '';
     if (!validId(id) || seen.has(id)) throw new Error('Gecersiz veya tekrarli oyun: '+id);
     seen.add(id);
-    const title = localized(card,'h3',id), summary = localized(card,'p');
+    const title = localized(card,'h3',id), summary = sourceSummary(card);
     const icon = safeImage(unesc(card.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1]));
     const d = details[id] || {};
     const desc = {};
@@ -52,7 +103,7 @@ function cardsFrom(html, details) {
       screenshots[lang] = (Array.isArray(d[lang]?.screenshots) ? d[lang].screenshots : []).map(safeImage).filter(Boolean).slice(0,6);
     }
     const hasEN = !!desc.en && !!desc.tr && desc.en !== desc.tr;
-    return {id,card,title,desc,icon,screenshots,hasEN};
+    return {id,card,title,desc,icon,screenshots,hasEN,summary,cardDesc:cardDescription(id,desc,summary)};
   });
 }
 function metaDesc(s) {
@@ -131,7 +182,8 @@ function generate(root) {
   for (const g of games) {
     for (const lang of g.hasEN ? ['tr','en'] : ['tr']) docs.set(fileFor(g.id,lang),render(g,lang,games,pageCSS));
     const link = `<a class="textlink game-detail" href="${fileFor(g.id,'tr')}" data-tr="Oyun detayları →" data-en="Game details →" data-href-tr="${fileFor(g.id,'tr')}" data-href-en="${fileFor(g.id,g.hasEN?'en':'tr')}">Oyun detayları →</a>`;
-    const card = g.card.replace(/<a class="textlink game-detail"[^>]*>[\s\S]*?<\/a>/g,'').replace(/(<\/div>\s*<\/article>)$/,link+'$1');
+    const p = `<p data-source-tr="${esc(g.summary.tr)}" data-source-en="${esc(g.summary.en)}" data-tr="${esc(g.cardDesc.tr)}" data-en="${esc(g.cardDesc.en)}">${esc(g.cardDesc.tr)}</p>`;
+    const card = g.card.replace(/<p\b[^>]*>[\s\S]*?<\/p>/,()=>p).replace(/<a class="textlink game-detail"[^>]*>[\s\S]*?<\/a>/g,'').replace(/(<\/div>\s*<\/article>)$/,link+'$1');
     html = html.replace(g.card,()=>card);
   }
   // Small, scoped SEO block; existing hero, cards, CSS and language script stay unchanged.
@@ -182,6 +234,15 @@ function selfTest() {
       for (const m of page.matchAll(/href="(com\.[^"]+\.html)"/g)) assert.ok(first['games/'+m[1]]);
     }
     const idx=first['index.html'];
+    for (const g of cardsFrom(idx, fs.existsSync(path.join(temp,'game-details.json'))?JSON.parse(fs.readFileSync(path.join(temp,'game-details.json'),'utf8')):{})) {
+      const actual = localized(g.card,'p');
+      assert.notEqual(actual.tr,actual.en, 'different card languages: '+g.id);
+      assert.deepEqual(actual,g.cardDesc);
+    }
+    assert.match(idx,/data-en="Swipe through forest-themed mazes/);
+    assert.equal(cardDescription('com.test.new',{tr:'Same English',en:'Same English'},{tr:'Same English',en:'Same English'}).tr,fallbackCard.tr);
+    assert.equal(cardDescription('com.test.new',{tr:'A game with puzzles and your friends',en:'A game with puzzles and your friends'},{tr:'',en:''}).en,'A game with puzzles and your friends');
+
     // Unknown game with hostile characters and a valid Play ID is automatically included.
     const fake='<article class="game"><div class="cover"></div><div class="game-body"><h3 data-tr="Test &amp; &lt;game&gt;" data-en="Test game">Test</h3><p data-tr="A &amp; B" data-en="C &amp; D">A</p><a href="https://play.google.com/store/apps/details?id=com.redsun.seotest">Play</a></div></article>';
     fs.writeFileSync(path.join(temp,'index.html'),idx.replace('<div class="games">','<div class="games">'+fake));
