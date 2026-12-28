@@ -9,7 +9,7 @@ on:
 
 concurrency:
   group: redsun-pages
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 permissions:
   contents: read
@@ -24,6 +24,8 @@ jobs:
     steps:
       - name: Depoyu al
         uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Node.js kurulumu
         uses: actions/setup-node@v4
@@ -32,8 +34,17 @@ jobs:
 
       - name: Google Play kontrolu
         id: sync
+        # Site-only edits should not wait for Google Play. Scheduled and manual runs still sync.
+        if: github.event_name != 'push'
+        timeout-minutes: 4
         continue-on-error: true
-        run: npm install --prefix "$RUNNER_TEMP/redsun-sync" --no-save --ignore-scripts --no-audit --no-fund google-play-scraper@10.1.4 && cp sync-games.mjs "$RUNNER_TEMP/redsun-sync/sync-games.mjs" && node "$RUNNER_TEMP/redsun-sync/sync-games.mjs" --self-test && node "$RUNNER_TEMP/redsun-sync/sync-games.mjs"
+        run: |
+          timeout --kill-after=5s 210s bash -e -c '
+            npm install --prefix "$RUNNER_TEMP/redsun-sync" --no-save --ignore-scripts --no-audit --no-fund --fetch-retries=1 --fetch-timeout=20000 google-play-scraper@10.1.4
+            cp sync-games.mjs "$RUNNER_TEMP/redsun-sync/sync-games.mjs"
+            node "$RUNNER_TEMP/redsun-sync/sync-games.mjs" --self-test
+            node "$RUNNER_TEMP/redsun-sync/sync-games.mjs"
+          '
 
       - name: Hata durumunda eski siteyi koru
         if: steps.sync.outcome == 'failure'

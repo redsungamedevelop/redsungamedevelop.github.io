@@ -140,15 +140,19 @@ function updateHtml(html, trList, enList) {
   return { html: html.slice(0,m.index) + replacement + html.slice(m.index+m[0].length), found:found.size, retained:ids.length, added:ids.filter(id => !old.has(id)) };
 }
 async function fetchList(gplay,lang,country) {
+  let timer;
   try {
-    const list = await gplay.developer({devId:DEV_ID,lang,country,num:100,throttle:1});
+    const list = await Promise.race([
+      gplay.developer({devId:DEV_ID,lang,country,num:100,throttle:1,requestOptions:{timeout:{request:10000},retry:{limit:0}}}),
+      new Promise((_,reject) => { timer = setTimeout(() => reject(new Error('timeout')), 12000); })
+    ]);
     const valid = validApps(list);
     if (!valid.length) console.warn(`::warning::Google Play ${lang}/${country} bos sonuc dondu.`);
     return valid;
   } catch(e) {
     console.warn(`::warning::Google Play ${lang}/${country} okunamadi; bulunan diger kayitlar kullanilacak.`);
     return [];
-  }
+  } finally { clearTimeout(timer); }
 }
 // Optional detail enrichment: an unavailable app or locale never erases cached content.
 async function enrichDetails(gplay, result, tr, en, filename = 'game-details.json') {
@@ -248,4 +252,8 @@ if (process.argv.includes('--self-test')) {
   await enrichDetails(gplay,result,tr,mergedEN);
   if (result.html !== original) fs.writeFileSync('index.html',result.html,'utf8');
   console.log(`Google Play: ${result.found} oyun bulundu; toplam ${result.retained} kart; yeni: ${result.added.join(', ') || 'yok'}`);
+  // All writes above are synchronous. Flush logs and exit the CLI explicitly:
+  // timed-out third-party scraper calls can otherwise leave pending handles alive.
+  await Promise.all([process.stdout,process.stderr].map(stream => new Promise(resolve => stream.write('',resolve))));
+  process.exit(0);
 }
