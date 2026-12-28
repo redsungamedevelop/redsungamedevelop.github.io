@@ -1,72 +1,170 @@
 {
   "com.redsun.bts2trucksimulator": {
     "tr": {
-      "description": "Sürüşü öğren. Dokuz eğitim dersinde çekiciyi kullanmayı, dorse bağlamayı ve geri manevrayla park etmeyi öğren. Direksiyon veya yön tuşlarıyla oyna ve kontrol hassasiyetini kendine göre ayarla.",
-      "screenshots": []
+      "description": "Sürüşü öğren. Dokuz eğitim dersinde çekiciyi kullanmayı, dorse bağlamayı ve geri manevrayla park etmeyi öğren. Direksiyon veya yön tuşlarıyla oyna ve kontrol hassasiyetini kendine göre ayarla. İstanbul’da sevkiyata çık. İş panosundan bir sevkiyat seç, dorseni yük sahasından al ve navigasyonu takip et. Konteyner, kereste, boru ve iş makinesi gibi farklı yükleri taşı. Bazı işlerde birden fazla dorseyle etap etap ilerle. Kendi çekicini al. Şirket işleriyle para kazan, farklı çekici modellerini karşılaştır ve kendi aracını satın al. Teslimatları tamamladıkça yeni bölgelerin kilidini aç. Gündüz trafiğinde yol al, gece farlarını yak ve varış noktasında dorseni teslim alanına park et.",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/pcsb/AEecphYMQHzUVWSCY_2zLOL_ZQFlG7-NxVh__vPLORtICWgiQjvm3_qiU8MTg6cKFMfoWbmzDdDWOqnac-uJ7W4Dab1Qy9kdNDg",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphb6Kp5n6LPmj7zOh1a54tm8Gk-gySxipusCr1230v_nhl55mwY08s3FPkWoytu6irpFC4uzj_ZPTYKAe4j8QlQ1pATGkQ",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZQ4JymGVot_7n49K-IWvJv25JU74KvaXA2ORNEgl1ijqMKbOV_8m9E_pYcdXpuaxrLxTeSvdGWT-fsnIFyBkg-gvamogA",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphba8Wqj-zDd8Jsl8jKy3WnjXOlthNn8yi67tjJuhp_Bw5I1_EGJNb-Udzo-vCmRVbRGwcqYr-J7cT-nBBPysXqore-tvxE6",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbUSDTCn3bgpPGWqQ8iEqS_1CQxqAxRNH87F2WG7mpvPyrEVutAlSPFdSX0pSmEhiLEfQhlQApzuIUtLywwo03rwWWsL3Y",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphY5US6EaK6RN6YueNNeuGR6KzKJ6yFX_VbkpC8IrN7o4CkbPwpJHoqRn-xMa_GjSTMy7KuW9RLSKrf4VTYg6ruksqkTMA"
+      ]
     },
     "en": {
-      "description": "Learn to drive. In nine training lessons, learn to operate a tractor unit, attach a trailer and reverse into a parking space. Play with the steering wheel or directional buttons and adjust the control sensitivity.",
-      "screenshots": []
+      "description": "Learn to Drive. Learn to operate a tractor, attach a trailer, and reverse and park in nine training lessons. Play with the steering wheel or arrow keys and adjust the control sensitivity to your liking. Go on a delivery in Istanbul. Select a delivery from the job board, pick up your trailer from the loading area, and follow the navigation. Transport different loads such as containers, lumber, pipes, and construction machinery. In some jobs, progress step by step with multiple trailers. Buy Your Own Tractor. Earn money with company jobs, compare different tractor models, and buy your own vehicle. Unlock new areas as you complete deliveries. Drive in daytime traffic, turn on your headlights at night, and park your trailer in the delivery area at the destination.",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/pcsb/AEecphYMQHzUVWSCY_2zLOL_ZQFlG7-NxVh__vPLORtICWgiQjvm3_qiU8MTg6cKFMfoWbmzDdDWOqnac-uJ7W4Dab1Qy9kdNDg",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphb6Kp5n6LPmj7zOh1a54tm8Gk-gySxipusCr1230v_nhl55mwY08s3FPkWoytu6irpFC4uzj_ZPTYKAe4j8QlQ1pATGkQ",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZQ4JymGVot_7n49K-IWvJv25JU74KvaXA2ORNEgl1ijqMKbOV_8m9E_pYcdXpuaxrLxTeSvdGWT-fsnIFyBkg-gvamogA",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphba8Wqj-zDd8Jsl8jKy3WnjXOlthNn8yi67tjJuhp_Bw5I1_EGJNb-Udzo-vCmRVbRGwcqYr-J7cT-nBBPysXqore-tvxE6",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbUSDTCn3bgpPGWqQ8iEqS_1CQxqAxRNH87F2WG7mpvPyrEVutAlSPFdSX0pSmEhiLEfQhlQApzuIUtLywwo03rwWWsL3Y",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphY5US6EaK6RN6YueNNeuGR6KzKJ6yFX_VbkpC8IrN7o4CkbPwpJHoqRn-xMa_GjSTMy7KuW9RLSKrf4VTYg6ruksqkTMA"
+      ]
     }
   },
   "com.redsun.btstruckmanager": {
     "tr": {
-      "description": "Kendi lojistik şirketini kurmaya hazır mısın? BTS Truck Manager'da taşımacılık kariyerine başla, teslimatlardan kazanç elde et ve kendi kamyon filonu oluştur.",
-      "screenshots": []
+      "description": "Kendi lojistik şirketini kurmaya hazır mısın? BTS Truck Manager'da taşımacılık kariyerine başla, teslimatlardan kazanç elde et ve kendi kamyon filonu oluştur. İşlerini seç, araçlarını görevlendir ve şirketinin büyümesine yön ver. KARİYERİNE BAŞLA. Kamyonsuz başladığın kariyerinde taşımacılık işleri üstlen, para biriktir ve ilk aracını almak için ilerle. KAMYON FİLONU BÜYÜT. Garajdaki araçları incele, bütçene uygun kamyonları satın al ve filondaki araçların işlerini takip et. TESLİMATLARINI YÖNET. Farklı bölgelerdeki taşıma işlerini değerlendir. Teslimatların ilerlemesini harita üzerinden izle ve tamamlanan işlerin kazançlarını tahsil et. SÜRÜCÜ KİRALA. Şirketin için sürücüler kirala, onlara işler ata ve kazançlarını artır. Her sürücünün puanını ve tamamladığı işleri ayrı ayrı takip et. YENİ BÖLGELERE AÇIL. Kariyerinde ilerledikçe yeni bölgelerin kilidini aç ve taşımacılık faaliyetlerini genişlet. ŞİRKET BÜTÇENİ YÖNET. Araç alımlarını, sürücü kiralama giderlerini ve iş gelirlerini dengele. Bir sonraki yatırımına karar vererek şirketini adım adım geliştir. BTS Truck Manager, harita ve menüler üzerinden oynanan bir lojistik ve filo yönetimi oyunudur. Başarı; iş seçimlerine, bütçe yönetimine ve filonu nasıl değerlendirdiğine bağlıdır. İlk işini al ve kendi lojistik hikâyeni başlat!",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/HN8g7hAq5WP9b6JnyVszc-supzhScLVHr_fPZ2wmQCimVHZ_nqU8dXAlGXsv6BjnQotqLFSNnKhzuvXMV18kdQ",
+        "https://play-lh.googleusercontent.com/cH343BVMQ6VesHM0vk21chLi3rtMkIgmpMxM7_5a_laA4tKsToT2dOTg_GohV-klB0SFqe557kqBe3mrTeE8sg",
+        "https://play-lh.googleusercontent.com/RWFxJcIMX8Snv8AXWyKrjJkXZ0h9dQw-VQoDQjDP8_oXgIZjRa2NUiEUDi1Nvh_WtlscTkZxJcI9rUSIIJJN-Q",
+        "https://play-lh.googleusercontent.com/jaxJ5Fs5E9tDgtPirnLoLFNK0U8yoDMOm4UTYLRnZi2mA46c1cXle5QuCwwUyrJ9_mHIqG5xmeAE_wzxi6J9nw",
+        "https://play-lh.googleusercontent.com/ZaIEzlJY2vzy0oKoZmorQLktxOXSEUcf5lVPByA35Tvz92dk436JXIeWxR0BRkLO5jkhTcYEMRENU03Huoly",
+        "https://play-lh.googleusercontent.com/rEVRYVW_mMlQsLnCu1DdJH93_fjD0mFOpZ5oaxB76WcRC0L6OXlgmlBZdN7jXtRcaXebOBgGayRI0q7dLGohcw"
+      ]
     },
     "en": {
-      "description": "Ready to start your own logistics company? Begin your transport career, earn money from deliveries and build your own truck fleet in BTS Truck Manager.",
-      "screenshots": []
+      "description": "Ready to start your own logistics company? Start your transportation career in BTS Truck Manager, earn money from deliveries, and build your own truck fleet. Choose your jobs, assign your vehicles, and drive your company's growth. START YOUR CAREER. Start your career without a truck, take on transportation jobs, save money, and progress towards buying your first vehicle. GROW YOUR TRUCK FLEET. Review the vehicles in your garage, buy trucks that fit your budget, and track the jobs of the vehicles in your fleet. MANAGE YOUR DELIVERIES. Evaluate transportation jobs in different regions. Track the progress of deliveries on the map and collect earnings from completed jobs. HIRE DRIVERS. Hire drivers for your company, assign them jobs, and increase your earnings. Track each driver's score and completed jobs separately. EXPAND TO NEW REGIONS. Unlock new regions and expand your transportation operations as you progress in your career. MANAGE YOUR COMPANY BUDGET. Balance vehicle purchases, driver hire expenses, and business revenues. Develop your company step by step by deciding on your next investment. BTS Truck Manager is a logistics and fleet management game played through maps and menus. Success depends on your job choices, budget management, and how you evaluate your fleet. Take your first job and start your own logistics story!",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/HN8g7hAq5WP9b6JnyVszc-supzhScLVHr_fPZ2wmQCimVHZ_nqU8dXAlGXsv6BjnQotqLFSNnKhzuvXMV18kdQ",
+        "https://play-lh.googleusercontent.com/cH343BVMQ6VesHM0vk21chLi3rtMkIgmpMxM7_5a_laA4tKsToT2dOTg_GohV-klB0SFqe557kqBe3mrTeE8sg",
+        "https://play-lh.googleusercontent.com/RWFxJcIMX8Snv8AXWyKrjJkXZ0h9dQw-VQoDQjDP8_oXgIZjRa2NUiEUDi1Nvh_WtlscTkZxJcI9rUSIIJJN-Q",
+        "https://play-lh.googleusercontent.com/jaxJ5Fs5E9tDgtPirnLoLFNK0U8yoDMOm4UTYLRnZi2mA46c1cXle5QuCwwUyrJ9_mHIqG5xmeAE_wzxi6J9nw",
+        "https://play-lh.googleusercontent.com/ZaIEzlJY2vzy0oKoZmorQLktxOXSEUcf5lVPByA35Tvz92dk436JXIeWxR0BRkLO5jkhTcYEMRENU03Huoly",
+        "https://play-lh.googleusercontent.com/rEVRYVW_mMlQsLnCu1DdJH93_fjD0mFOpZ5oaxB76WcRC0L6OXlgmlBZdN7jXtRcaXebOBgGayRI0q7dLGohcw"
+      ]
     }
   },
   "com.redsun.mazeb": {
     "tr": {
-      "description": "Her okun bir çıkış yolu var. Peki önce hangisini hareket ettirmelisin? Ok Kaçış, iç içe geçen okların yollarını açarak tahtayı temizlediğin bir mantık ve bulmaca oyunudur.",
-      "screenshots": []
+      "description": "Her okun bir çıkış yolu var. Peki önce hangisini hareket ettirmelisin? Ok Kaçış, iç içe geçen okların yollarını açarak tahtayı temizlediğin bir mantık ve bulmaca oyunudur. Bir oka dokun; yolu açıksa gövdesini takip ederek dışarı çıkar. Hamlelerini doğru sırayla yap, düğümleri çöz ve bütün okları özgür bırak! İlk bölümlerde kuralları öğren, ilerledikçe uzayan yollar ve birbirine bağlı oklarla düşünme becerini sına. Acele etmeden tahtayı incele: bir okun çıkışı, diğerinin yolunu açabilir. • 300 bölüm: Adım adım zorlaşan, farklı düzenlere sahip bulmacaları çöz. • 10 renkli tema: Krem Bahçe’den Gece Galaksisi’ne uzanan bir yolculuğa çık. • Yıldızlarla ilerleme: Yıldızları topla, yeni temaların kilidini aç. • İpuçları: Takıldığında bir sonraki hamleni bulmana yardımcı olacak ipuçlarını kullan. • Kolay kontrol: Oynamak için oklara dokunman yeterli. • Türkçe ve İngilizce dil desteği. Tahtayı incele, doğru oku seç ve çıkışın yolunu aç!",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/3WJwEg6jywVLNHlpNhaqd1Oo_IRLhpyHdk59vVYz-g2hBfrCMlGdq0vfpNPhsHrCwSmzDXXjAQquKAO6mVQ4jA",
+        "https://play-lh.googleusercontent.com/1roS53HEB7xjI-H5wO2RNk4z95BXAKm_g70HJVQPY_qbDKOruU1mtt9_XFCwRHG3wrhAFZ9yxUp_Fb5vDqwQ",
+        "https://play-lh.googleusercontent.com/axz3mfnQSM5HqoUsOWaxRc9-76VSf2ZpbScN0D96bLA52g7aOU3eFj0e2OVZoAYCIFfT5ShB3RGwtmKn91lx1w",
+        "https://play-lh.googleusercontent.com/TilkFnmPa0v8oV3lm5hpr-QliQBEgzrOiFbLwKyz2oBDOkom5atru7CEuD_E38zFpUWOxbgXsodG7RXhIwLb1iM",
+        "https://play-lh.googleusercontent.com/x1_Mw_z-hoE-rmw7Zw4wrxskRLCdWQMQp6IrpNzUte1aCmIbzkUBAwVuiigz1T-KobqyJTTE2J7SyYuR6U3sfw",
+        "https://play-lh.googleusercontent.com/bpDCwg3XkMvpctKGt-nwQ_c1vawJIKqCujVP0sKDONUhcnzorQop_eHOlBvyL9tqnt3g5FzVLb6lWw8fifod"
+      ]
     },
     "en": {
-      "description": "Every arrow has a way out. Which one should you move first? Clear the board by opening paths for interlocking arrows in this logic puzzle.",
-      "screenshots": []
+      "description": "Each arrow has a path to exit. So which one should you move first? Arrow Escape is a logic and puzzle game where you clear the board by opening the paths of interlocking arrows. Touch an arrow; if its path is clear, it will follow its shaft and exit. Make your moves in the correct order, untie the knots, and free all the arrows! Learn the rules in the early levels, and test your thinking skills with increasingly longer paths and interconnected arrows as you progress. Examine the board without rushing: the exit of one arrow may open the way for another. • 300 levels: Solve puzzles with different layouts that get progressively more difficult. • 10 colorful themes: Embark on a journey from Cream Garden to Night Galaxy. • Progress with stars: Collect stars to unlock new themes. • Hints: Use hints to help you find your next move when you get stuck. • Easy controls: Just touch the arrows to play. • Turkish and English language support. Examine the board, choose the right arrow, and open the way to exit!",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/3WJwEg6jywVLNHlpNhaqd1Oo_IRLhpyHdk59vVYz-g2hBfrCMlGdq0vfpNPhsHrCwSmzDXXjAQquKAO6mVQ4jA",
+        "https://play-lh.googleusercontent.com/1roS53HEB7xjI-H5wO2RNk4z95BXAKm_g70HJVQPY_qbDKOruU1mtt9_XFCwRHG3wrhAFZ9yxUp_Fb5vDqwQ",
+        "https://play-lh.googleusercontent.com/axz3mfnQSM5HqoUsOWaxRc9-76VSf2ZpbScN0D96bLA52g7aOU3eFj0e2OVZoAYCIFfT5ShB3RGwtmKn91lx1w",
+        "https://play-lh.googleusercontent.com/TilkFnmPa0v8oV3lm5hpr-QliQBEgzrOiFbLwKyz2oBDOkom5atru7CEuD_E38zFpUWOxbgXsodG7RXhIwLb1iM",
+        "https://play-lh.googleusercontent.com/x1_Mw_z-hoE-rmw7Zw4wrxskRLCdWQMQp6IrpNzUte1aCmIbzkUBAwVuiigz1T-KobqyJTTE2J7SyYuR6U3sfw",
+        "https://play-lh.googleusercontent.com/bpDCwg3XkMvpctKGt-nwQ_c1vawJIKqCujVP0sKDONUhcnzorQop_eHOlBvyL9tqnt3g5FzVLb6lWw8fifod"
+      ]
     }
   },
   "com.redsun.catflex": {
     "tr": {
-      "description": "Catflex, sevimli kedi taşlarıyla oynanan bir blok bulmaca oyunu. Taşları 8×8 tahtaya sürükle, sonraki hamlene yer aç ve iki farklı oyun modunda kendi hızında oyna. Klasik Mod.",
-      "screenshots": []
+      "description": "Catflex, sevimli kedi taşlarıyla oynanan bir blok bulmaca oyunu. Taşları 8×8 tahtaya sürükle, sonraki hamlene yer aç ve iki farklı oyun modunda kendi hızında oyna. Klasik Mod. Satır ve sütunları doldurarak tahtada yer aç. Bir hamlede birden fazla çizgiyi temizle, kombolar yap ve en iyi skorunu geçmeye çalış. Çizgiler temizlenirken kediler Pati Dalgası’yla ekranın dışına uçar. Yarım kalan klasik oyununa daha sonra devam edebilirsin. Bulmaca Modu. Birbirinden farklı 50 bölümde hedef, tahtadaki 64 karenin tamamını doldurmak. İlk bölüm üç parçayla başlar. İlerledikçe parça sayısı artar. Yerleştirdiğin taşları tekrar alıp başka bir yere taşıyabilirsin. Yardım araçları. Klasik modda son hamleyi geri alabilir veya Büyük Pati ile 3×3 alanı temizleyebilirsin. İpucu, hangi taşı nereye koyacağını gösterir. Bulmaca modundaki Otomatik Yerleştir aracı ise tepsideki bir taşı doğrudan yerine koyar. Catflex’i Türkçe veya İngilizce oynayabilir, hızlı sürükleme ve parmak takibi arasında seçim yapabilirsin.",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbFti0zSoPLnTr2kmOCcO8q4kSIfXayI-CDRgCEjA98LvPLIy13ZpUy9hUqaxWOiC5-BPljrzQEQWshmACTHH-e1DdtSC-H",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbgWPs3BzrOhXlvmQbcE84YlpTyL-BXtx2YwM4UnjtKaiQdDps1XuCDeQbO74oIGt3AuIKQWX36T2pYBPlVNcDNU3gNfw",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphaeZp0wPC37lj8sB0x9XeB61EoubitX8db6ACSpM0JP0kxwdpKRkFlQukjBLVOJiQTpJ2L3RtNR8RntXoyvcsu9ZBAyjfg",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphY3z-xo8w44bkm64Ut5GaiKkbWg_Bmiiuhos6WvNv32lDD836O7mvdwOxyRlB9LA7lDiYCHpmEWOvdTTYvttJwxdIoQo12s",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphaNgIuW5-II7HzgsQ5sYz481X2C-tZ_gmlkLzimSbCV-hEJCsqRnVgl-53iIUWlTBiECgY7IbKBifjUi6FrX9qzdIJABX4",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbZkkKSvutOtKiOkKm1oXRLyu9nE3JLTf3GWIgsFzPX-Kq9hziURMploymZLecgeEupulbbsanfc2RpxSeIEdZu5j7GSw"
+      ]
     },
     "en": {
-      "description": "Catflex is a block puzzle with cute cat tiles. Drag tiles onto an 8×8 board, make room for your next move and play at your own pace in two game modes.",
-      "screenshots": []
+      "description": "Catflex is a block puzzle game played with cute cat-shaped tiles. Drag the tiles onto the 8x8 board, make room for your next move, and play at your own pace in two different game modes. Classic Mode. Fill rows and columns to make space on the board. Clear multiple lines in one move, create combos, and try to beat your best score. As lines are cleared, the cats fly off the screen with Paw Wave. You can resume your unfinished classic game later. Puzzle Mode. In 50 different levels, the goal is to fill all 64 squares on the board. The first level starts with three tiles. The number of tiles increases as you progress. You can remove and move tiles you have placed to another location. Help Tools. In Classic mode, you can undo the last move or clear a 3x3 area with Big Paw. The hint shows you where to place each tile. The Auto Place tool in Puzzle mode directly places a tile from the tray into its position. You can play Catflex in Turkish or English, and choose between fast dragging and finger tracking.",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbFti0zSoPLnTr2kmOCcO8q4kSIfXayI-CDRgCEjA98LvPLIy13ZpUy9hUqaxWOiC5-BPljrzQEQWshmACTHH-e1DdtSC-H",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbgWPs3BzrOhXlvmQbcE84YlpTyL-BXtx2YwM4UnjtKaiQdDps1XuCDeQbO74oIGt3AuIKQWX36T2pYBPlVNcDNU3gNfw",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphaeZp0wPC37lj8sB0x9XeB61EoubitX8db6ACSpM0JP0kxwdpKRkFlQukjBLVOJiQTpJ2L3RtNR8RntXoyvcsu9ZBAyjfg",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphY3z-xo8w44bkm64Ut5GaiKkbWg_Bmiiuhos6WvNv32lDD836O7mvdwOxyRlB9LA7lDiYCHpmEWOvdTTYvttJwxdIoQo12s",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphaNgIuW5-II7HzgsQ5sYz481X2C-tZ_gmlkLzimSbCV-hEJCsqRnVgl-53iIUWlTBiECgY7IbKBifjUi6FrX9qzdIJABX4",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbZkkKSvutOtKiOkKm1oXRLyu9nE3JLTf3GWIgsFzPX-Kq9hziURMploymZLecgeEupulbbsanfc2RpxSeIEdZu5j7GSw"
+      ]
     }
   },
   "com.redsun.rackivo": {
     "tr": {
-      "description": "RACKIVO, küçük bir depo çekicisini yönettiğin bir rota bulmacası. Parmağını kaydır, koridorlardaki kasaları topla ve onları doğru renkteki teslimat kapısına götür.",
-      "screenshots": []
+      "description": "RACKIVO, küçük bir depo çekicisini yönettiğin bir rota bulmacası. Parmağını kaydır, koridorlardaki kasaları topla ve onları doğru renkteki teslimat kapısına götür. Çekici tek kaydırmayla bir sonraki kavşağa kadar ilerler. Topladığın her kasa kuyruğuna bir vagon ekler. Teslimat kapısı kendi rengindeki kasaları alırken diğer kasalar seninle devam eder. Yoldaki kasalar bitince yenileri farklı koridorlarda belirir. Kuyruk uzadıkça bir sonraki dönüşü iyi düşünmen gerekir. Kendi kuyruğuna çarparsan seviyeyi baştan denersin. - İki hamlelik eğitimle başla, 50 seviyede ilerle. - Tünellerden geç, köprüleri kullan ve teslimat sırasını planla. - Her teslimatta oyun parası kazan ve çekicin için yeni renkler aç.",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZgRgwRmR052DeNbftlw1jHkbxUXt15hrN94Fm9MH8EBA0uTxWShYLfvcc8ITlIihOwMqpzVqihXYEpIl_LiLEotiAPbx3Z",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZ8PKb8x-nGT1bH4Hv3R5s4Zrpo-miA9GaFVWSpb_HsM6ckC3vYVnxTrC_NgcqkPwv0_rY2i1b6RzvP20VdynjVdWu7n6s",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZoPjvIKF6fItKEjz434gXFsYxOEvAuzaFczf0EV4Na8DRZEPhMveBXw7DX_sNPphwNLdMyOI56KxVWZG6IgLZB34TVx90",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphYNTD9ZOFfg_xeCo1td5RwtMLpFFqzzUy5FsPcL0m0FPxXawQwpcOR_BSW4kxbl_bLPmYeV0kFbCMfrPTK2sMFX3f0hIqw",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphYAsMfBRwKTjsekMSIY9vFoHDjf-o-t0UmYXkrWGPbZGDmg1H455o6On5hY3ekjBvxqG8tQSVCqf9Q1BHNPLW7gzkmBiJU",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZFofQFOnGB_-JlNpNwmU9bbKRL9ZCp-2NKZsgjrKd0OJGDaPT9O_xLagcMFRugJwkT4_HFieMwOtZ5XWlAHi37xg1E4zY"
+      ]
     },
     "en": {
-      "description": "RACKIVO is a route puzzle where you control a small warehouse tug. Swipe to collect crates in the aisles and take them to the delivery gate of the correct color.",
-      "screenshots": []
+      "description": "RACKIVO is a route puzzle where you control a small warehouse truck. Swipe your finger, collect crates in the corridors, and take them to the correct colored delivery gate. With a single swipe, the truck moves to the next intersection. Each crate you collect adds a wagon to your queue. As the delivery gate takes crates of its own color, the other crates continue with you. When the crates on the road run out, new ones appear in different corridors. As the queue gets longer, you need to think carefully about your next turn. If you hit your own queue, you'll have to try the level over. - Start with a two-move tutorial, progress through 50 levels. - Navigate through tunnels, use bridges, and plan your delivery sequence. - Earn game currency with each delivery and unlock new colors for your truck.",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZgRgwRmR052DeNbftlw1jHkbxUXt15hrN94Fm9MH8EBA0uTxWShYLfvcc8ITlIihOwMqpzVqihXYEpIl_LiLEotiAPbx3Z",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZ8PKb8x-nGT1bH4Hv3R5s4Zrpo-miA9GaFVWSpb_HsM6ckC3vYVnxTrC_NgcqkPwv0_rY2i1b6RzvP20VdynjVdWu7n6s",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZoPjvIKF6fItKEjz434gXFsYxOEvAuzaFczf0EV4Na8DRZEPhMveBXw7DX_sNPphwNLdMyOI56KxVWZG6IgLZB34TVx90",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphYNTD9ZOFfg_xeCo1td5RwtMLpFFqzzUy5FsPcL0m0FPxXawQwpcOR_BSW4kxbl_bLPmYeV0kFbCMfrPTK2sMFX3f0hIqw",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphYAsMfBRwKTjsekMSIY9vFoHDjf-o-t0UmYXkrWGPbZGDmg1H455o6On5hY3ekjBvxqG8tQSVCqf9Q1BHNPLW7gzkmBiJU",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZFofQFOnGB_-JlNpNwmU9bbKRL9ZCp-2NKZsgjrKd0OJGDaPT9O_xLagcMFRugJwkT4_HFieMwOtZ5XWlAHi37xg1E4zY"
+      ]
     }
   },
   "com.redsun.ziqat": {
     "tr": {
-      "description": "Forest Paint, orman temalı bir labirent bulmacası. Parmağını kaydırarak ilerle, geçtiğin kareleri boya ve bölümdeki tüm boyanabilir kareleri renklendir. Bir sonraki hamleni yapmadan önce labirente göz at.",
-      "screenshots": []
+      "description": "Forest Paint, ormandaki bir labirent bulmacası. Parmağını kaydırarak ilerle, geçen kareleri boya ve bölümleri tüm boyanabilir kareleri renklendirin. Bir sonraki hamleyi yapmadan önce laboratuvara göz atın. Rota seçiminin, geriye doğru hangi karelerin boyanmadan kaydedileceğini belirler. Kırılgan karelerle karşılaşmada geçiş sırasını iyi düşün. - Kaydırarak hareket et ve geçerken kareleri boya. - Oğlunu hamleni geri alıp başka bir rota dene. - Alındığında ipucu al. İlerledikçe boyama ve filtreleme araçlarının kilidini açar. - Oyuna devam ettiğin bölümden devam et. Her labirentte rotanı planla ve son kareye kadar boya.",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbRUWkkg5w4M_jbdSdFpxMXU7WrGf_FNC3wAWxWlxOvy0TpRoD_oAPSyl65-6JqbocSbCEmA8350gNcYRfjaLsMLkOZurc",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphYeh0nRoFa7s57dC-80tDF6fNqpJJWontqzv-1XfHaMhvD2S3rtQnPL09Nzn9WycoE9Yt_5QwXJHN8qYTtbclmUSjarknuh",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphb2Jny95ZGu_krS50pTIz4BPpFMXtSeWNd7gg6PjTtRfqSp7gmT9tnd6yV7HUN2s9i9rNL8KsmnEuw04EUpq3fWWZB0Rp0",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZbZbJnQR2ywOiYdo5QLXE06z8jlInZythFoMNj8ZKemcAkiu5lRjQ1Nuos315d7Clb5-DluZRtSVYXGpbzhzDEc4NS_1c",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbq4HG21SrHoIxCGA8scjyoL8z3J1TqfSCMN7EN1Eb0p1NnMftRygbvOQpgCpWQ-Emm9psMqlnLBMco8XhMrvQoIRh0dA",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphboxV2QQ29Fz7_paD5U-fwRFCAcZ7Qp7MbktLzWm0XPtHmRp10lBD0M_wNSeuwYwB_8GR7an3RM4VcVuh5bIXNUP0_fQzg"
+      ]
     },
     "en": {
-      "description": "Forest Paint is a forest-themed maze puzzle. Swipe to move, paint the squares you pass and color every paintable square in each level. Check the maze before making your next move.",
-      "screenshots": []
+      "description": "Forest Paint, orman temalı bir labirent bulmacası. Parmağını kaydırarak ilerle, geçtiğin kareleri boya ve bölümdeki tüm boyanabilir kareleri renklendir. Bir sonraki hamleni yapmadan önce labirente göz at. Rota seçimin, geriye hangi karelerin boyanmadan kalacağını belirler. Kırılgan karelerle karşılaştığında geçiş sırasını iyi düşün. - Kaydırarak hareket et ve geçtiğin kareleri boya. - Son hamleni geri alıp başka bir rota dene. - Takıldığında ipucu al. İlerledikçe boyama ve zıplama araçlarının kilidini aç. - Oyuna döndüğünde kaldığın bölümden devam et. Her labirentte rotanı planla ve son kareye kadar boya.",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbRUWkkg5w4M_jbdSdFpxMXU7WrGf_FNC3wAWxWlxOvy0TpRoD_oAPSyl65-6JqbocSbCEmA8350gNcYRfjaLsMLkOZurc",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphYeh0nRoFa7s57dC-80tDF6fNqpJJWontqzv-1XfHaMhvD2S3rtQnPL09Nzn9WycoE9Yt_5QwXJHN8qYTtbclmUSjarknuh",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphb2Jny95ZGu_krS50pTIz4BPpFMXtSeWNd7gg6PjTtRfqSp7gmT9tnd6yV7HUN2s9i9rNL8KsmnEuw04EUpq3fWWZB0Rp0",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZbZbJnQR2ywOiYdo5QLXE06z8jlInZythFoMNj8ZKemcAkiu5lRjQ1Nuos315d7Clb5-DluZRtSVYXGpbzhzDEc4NS_1c",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbq4HG21SrHoIxCGA8scjyoL8z3J1TqfSCMN7EN1Eb0p1NnMftRygbvOQpgCpWQ-Emm9psMqlnLBMco8XhMrvQoIRh0dA",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphboxV2QQ29Fz7_paD5U-fwRFCAcZ7Qp7MbktLzWm0XPtHmRp10lBD0M_wNSeuwYwB_8GR7an3RM4VcVuh5bIXNUP0_fQzg"
+      ]
     }
   },
   "com.redsun.basketivo": {
     "tr": {
-      "description": "Basketivo, renkli market ürünlerini sıraladığın bir bulmaca macerası. Renkli ürünlerle, zorlu bulmacalarla ve keyifli eşleşmelerle dolu bir süpermarkete adım at.",
-      "screenshots": []
+      "description": "🛒 Basketivo'ya Hoş Geldiniz – Renkli Bir Market Sıralama Macerası! Renkli market ürünleri, zorlu bulmacalar ve tatmin edici eşleştirmelerle dolu canlı bir süpermarkete adım atın. Rafları düzenleyin, aynı ürünleri eşleştirin ve tüm marketi temizleyin! Basketivo, gözlem, planlama ve sıralama becerilerinizi test eden, rahatlatıcı ama aynı zamanda zorlu bir bulmaca oyunudur. Öğrenmesi kolay ve ilerledikçe zorluğu artıyor. 🍎 NASIL OYNANIR. • Ürünleri boş raflara sürükleyip bırakın. • Rafları temizlemek için aynı rafa üç aynı ürün yerleştirin. • Rafların kaybolmasını ve yenilerinin aşağı kaymasını izleyin. • Eşleştirmelerinizi tamamlamak için alışveriş sepetini kullanın. • Seviyeyi bitirmek için tüm rafları temizleyin. ⭐ OYUN ÖZELLİKLERİ. • Artan zorluk seviyesine sahip 50 heyecan verici seviye. • Keşfedilecek 100'den fazla renkli market ürünü. • Her seferinde yeni bir deneyim için rastgele ürün düzenlemeleri. • Kaydırılan raflar ve tatmin edici eşleştirme animasyonları. • Güzel grafikler ve neşeli arka plan müziği. • Basit ve sezgisel sürükle-bırak kontrolleri. • Zorlu durumlar için yardımcı güçlendiriciler. • Zaman sınırlaması yok – kendi hızınızda oynayın. • Otomatik ilerleme kaydetme. 💡 YARDIMCI GÜÇLENDİRİCİLER. Zor bir seviyede mi takıldınız? Devam etmek için güçlendiricilerinizi kullanın! • İpucu – Yardımcı bir hamle keşfedin. • Alışveriş Sepeti – Üç özdeş ürünü toplayın ve bir rafı boşaltın. 🧩 ÖĞRENMESİ KOLAY, USTALAŞMASI EĞLENCELİ. Her hamle önemlidir! Sınırlı boş alanlar ve yukarıdan gelen yeni raflarla, ileriyi düşünmeniz ve akıllı kararlar vermeniz gerekecek. Sıralama oyunlarından, üçlü eşleştirme bulmacalarından, süpermarket oyunlarından veya rahatlatıcı zeka oyunlarından hoşlanıyorsanız, Basketivo renkli ve keyifli bir deneyim sunar. 🌟 RAHATLAYIN, SIRALAYIN VE EŞLEŞTİRİN! Günlük rutininizden bir mola verin ve her rafı boşaltmanın tatmin edici hissinin tadını çıkarın. Yeni ürünler keşfedin, zorlukların üstesinden gelin ve bir süpermarket sıralama ustası olun! Basketivo uygulamasını bugün indirin ve eşleştirmeye başlayın!",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbjlXulpNbQ_S5Tft1tS0tQUgn8xndG66bg-M0y75baSoAcpBpqABbwlrkI7uXEri_RriLzbv1tlew5ZDk0cRpxLnkbyg",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphYITEmHVrZCi9NdL_YG-h80KbRd_c80kXwhNH_ue05kt9KWlBUiQ_HTfs6d5Y6W4H2IKl7efiN-qRw_1GdTQyaprL9oOg",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbbmsGMT7812Ae0w510indr_WN1wrjTJDlI9_2Ev180JyhqUJDVdSOfhna02kWBM-uh-PqXW26l8W4aB1Lg9w7a_Y5fvWlv",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphaRd3BbgNPRdWUELnD66gyBXT4vE5N5gdSSZI4zrIuA8rNuqkzFK6bpezzTUKN7oTsyRMq7ULpwohC5poxTkDc3gQYzikE",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbEvVSAYZWkdN4Nv180IFawJcH_wE0fJr41j7Eu9genCXRTqr15WZ9giPykTKi3e9ETBBzylTKpvwAgvsKtUROzxelAkzc",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphauFkXyt-E7WepTrbme-8uTZm1M2PQo3EKK9UDHiWmXIhirWxVVTxOM1q7CWEYGGsl02iATWYRMOhsgG-K6LymwEdCAQe7K"
+      ]
     },
     "en": {
-      "description": "🛒 Welcome to Basketivo – A Colorful Grocery Sorting Adventure! Step into a vibrant supermarket filled with colorful groceries, challenging puzzles and satisfying matches.",
-      "screenshots": []
+      "description": "🛒 Welcome to Basketivo – A Colorful Grocery Sorting Adventure! Step into a vibrant supermarket filled with colorful groceries, challenging puzzles and satisfying matches. Organize the shelves, match identical products and clear the entire market! Basketivo is a relaxing yet challenging puzzle game that puts your observation, planning and sorting skills to the test. Easy to learn and increasingly challenging as you progress. 🍎 HOW TO PLAY. • Drag and drop products into empty shelf spaces. • Place three identical products on the same shelf to clear them. • Watch shelves disappear and new ones slide down. • Use the shopping basket to complete your matches. • Clear every shelf to finish the level. ⭐ GAME FEATURES. • 50 exciting levels with increasing difficulty. • Over 100 colorful grocery products to discover. • Randomized product arrangements for a fresh experience every time. • Sliding shelves and satisfying matching animations. • Beautiful graphics and cheerful background music. • Simple and intuitive drag-and-drop controls. • Helpful boosters for challenging situations. • No time limits – play at your own pace. • Automatic progress saving. 💡 HELPFUL BOOSTERS. Stuck on a tricky level? Use your boosters to keep going! • Hint – Discover a helpful move. • Shopping Cart – Collect three identical products and clear a shelf. 🧩 EASY TO LEARN, FUN TO MASTER. Every move matters! With limited empty spaces and new shelves arriving from above, you'll need to think ahead and make smart decisions. Whether you enjoy sorting games, triple match puzzles, supermarket games or relaxing brain teasers, Basketivo offers a colorful and enjoyable experience. 🌟 RELAX, SORT AND MATCH! Take a break from your daily routine and enjoy the satisfying feeling of clearing every shelf. Discover new products, overcome challenges and become a supermarket sorting master! Download Basketivo today and start matching!",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbjlXulpNbQ_S5Tft1tS0tQUgn8xndG66bg-M0y75baSoAcpBpqABbwlrkI7uXEri_RriLzbv1tlew5ZDk0cRpxLnkbyg",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphYITEmHVrZCi9NdL_YG-h80KbRd_c80kXwhNH_ue05kt9KWlBUiQ_HTfs6d5Y6W4H2IKl7efiN-qRw_1GdTQyaprL9oOg",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbbmsGMT7812Ae0w510indr_WN1wrjTJDlI9_2Ev180JyhqUJDVdSOfhna02kWBM-uh-PqXW26l8W4aB1Lg9w7a_Y5fvWlv",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphaRd3BbgNPRdWUELnD66gyBXT4vE5N5gdSSZI4zrIuA8rNuqkzFK6bpezzTUKN7oTsyRMq7ULpwohC5poxTkDc3gQYzikE",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbEvVSAYZWkdN4Nv180IFawJcH_wE0fJr41j7Eu9genCXRTqr15WZ9giPykTKi3e9ETBBzylTKpvwAgvsKtUROzxelAkzc",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphauFkXyt-E7WepTrbme-8uTZm1M2PQo3EKK9UDHiWmXIhirWxVVTxOM1q7CWEYGGsl02iATWYRMOhsgG-K6LymwEdCAQe7K"
+      ]
     }
   }
 }
