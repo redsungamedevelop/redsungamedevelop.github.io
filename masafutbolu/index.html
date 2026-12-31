@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111c25"><title>RedSun Masa Futbolu</title><link rel="stylesheet" href="./style.css?v=1">
+<script src="../tombala/firebase-config.js"></script><script src="./firebase-config.js"></script><script type="module" src="./app.js?v=1"></script></head>
+<body>
+<header class="header"><a href="../" class="brand"><span class="brand-icon">✺</span><span><strong>REDSUN</strong><small>MASA FUTBOLU</small></span></a><div class="header-actions"><span id="connection" class="conn"><i></i><span id="connectionText">Bağlanıyor…</span></span><button id="helpButton" class="quiet" aria-label="Yardım">?</button><button id="leave" class="quiet" hidden>Çıkış</button></div></header>
+<main>
+<section id="home" class="home">
+ <div class="intro"><div class="eyebrow">REDSUN OYUN KULÜBÜ</div><h1>Masa<br>futbolu<span>.</span></h1><p>Arkadaşını karşı sahaya davet et. Nişan al, çek ve bırak.</p><div class="preview"><canvas id="previewPitch" width="1000" height="600" aria-hidden="true"></canvas></div><div class="home-teams"><span class="blue-text">● MAVİ</span><span>2–4 oyuncu</span><span class="red-text">● KIRMIZI</span></div></div>
+ <div class="panel home-panel"><h2>Masa kur</h2><label for="name">Oyuncu adın</label><input id="name" maxlength="22" autocomplete="nickname" placeholder="Adını yaz">
+ <label>Maç süresi</label><div class="duration" role="group" aria-label="Maç süresi"><button data-min="5" class="active">5 dk</button><button data-min="10">10 dk</button><button data-min="15">15 dk</button></div>
+ <button id="create" class="primary wide" disabled>+ Masa oluştur</button><div class="divider"><span>veya bir masaya katıl</span></div><div class="join"><input id="code" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="ODA KODU"><button id="join" class="secondary" disabled>Katıl</button></div>
+ <p class="subtle" id="homeStatus">Özel oda · 2–4 oyuncu · Sırayla şut</p><button id="demo" class="quiet wide">Yerel deneme modu</button><button id="practice" class="secondary wide" hidden>Botla maç yap</button></div>
+</section>
+<section id="lobby" class="lobby" hidden>
+ <div class="section-title"><div><h2>Takımını seç</h2><p>Oyuncu kartını basılı tutup mavi ya da kırmızı tarafa sürükle.</p></div><span class="pill" id="lobbyCount">1 / 4</span></div>
+ <div class="invite panel"><div><span class="caption">ODA KODU</span><strong id="roomCode"></strong><span id="roomDuration" class="subtle"></span></div><div class="invite-actions"><button id="copyCode" class="secondary">Kodu kopyala</button><button id="invite" class="quiet">Davet bağlantısı ↗</button></div></div>
+ <div class="team-board" id="teamBoard">
+  <div id="zoneBlue" class="team-zone blue-zone" data-team="blue"><div class="zone-title"><span class="team-dot blue-dot"></span><h3>MAVİ TAKIM</h3><span id="blueCount" class="count">0/2</span></div><div class="team-slots" id="blueSlots"></div><button id="selectBlue" class="team-select blue-button">Mavi takıma geç</button></div>
+  <div id="zoneNone" class="team-zone neutral-zone" data-team="none"><div class="zone-title"><h3>BEKLEME ALANI</h3></div><div class="team-slots" id="neutralSlots"></div><button id="selectNone" class="quiet">Ortaya dön</button></div>
+  <div id="zoneRed" class="team-zone red-zone" data-team="red"><div class="zone-title"><span class="team-dot red-dot"></span><h3>KIRMIZI TAKIM</h3><span id="redCount" class="count">0/2</span></div><div class="team-slots" id="redSlots"></div><button id="selectRed" class="team-select red-button">Kırmızı takıma geç</button></div>
+ </div>
+ <div class="lobby-footer panel"><div><strong id="lobbyMessage">Oyuncular bekleniyor</strong><p id="readyCount" class="subtle"></p></div><button id="ready" class="primary" hidden>Hazırım ✓</button><button id="start" class="primary" hidden>Maçı başlat</button></div>
+</section>
+<section id="game" class="game" hidden>
+ <div class="game-top"><span id="gameRoom" class="pill">ODA</span><div class="game-top-actions"><button id="gameInvite" class="quiet">Davet ↗</button></div></div>
+ <div class="scoreboard"><div class="score-team score-blue"><span>MAVİ</span><strong id="scoreBlue">0</strong></div><div class="clock"><span id="clock">05:00</span><small id="matchLabel">MAÇ SÜRESİ</small></div><div class="score-team score-red"><strong id="scoreRed">0</strong><span>KIRMIZI</span></div></div>
+ <div class="turn-banner" id="turnBanner"><strong id="turnName">SIRA: MAVİ</strong><span id="turnDetail">Başlama vuruşu</span><span class="turn-seconds" id="turnSeconds">18 sn</span></div>
+ <div class="pitch-shell"><canvas id="pitch" width="1000" height="600" aria-label="Masa futbolu sahası; kendi taşına basılı tut, geriye çek ve bırak"></canvas><div id="goalBanner" class="goal-banner" hidden>GOL!</div></div>
+ <div class="game-controls"><div class="power"><span>ŞUT GÜCÜ</span><i><b id="powerFill"></b></i></div><p id="shotHint">Kendi taşını geriye çekip bırak.</p><span id="eventText" class="subtle"></span></div>
+ <div class="rosters"><div class="roster blue-roster" id="blueRoster"></div><div class="roster red-roster" id="redRoster"></div></div>
+ <div class="result panel" id="result" hidden><h2 id="resultTitle">Maç bitti</h2><p id="resultDetail"></p><button id="newTable" class="primary">Yeni masa</button></div>
+</section>
+</main>
+<dialog id="help" class="dialog"><div class="dialog-head"><h2>Nasıl oynanır?</h2><button id="closeHelp" class="quiet">×</button></div><ol><li>Bir oda kur veya kodla katıl. Mavi solda, kırmızı sağda. Her takımda en fazla iki oyuncu.</li><li>Takım kartını sürükle ya da takım düğmesine bas. Misafirler Hazırım der; oda sahibi iki taraf da dolunca maçı başlatır.</li><li>Sıran geldiğinde kendi takımındaki beş taştan birine basılı tut, şut yönünün tersine çek ve bırak. Daha çok çekmek daha güçlü vuruş yapar.</li><li>Her hamle için 18 saniye. Takımlar ve takım arkadaşları sırayla oynar. Golde dizilim sıfırlanır. Seçtiğin maç süresi sonunda daha çok gol atan kazanır.</li><li>Oda sahibi çevrim içi kalmalı. Boş masalar süre dolunca temizlenir.</li></ol><button id="okHelp" class="primary wide">Anladım</button></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
