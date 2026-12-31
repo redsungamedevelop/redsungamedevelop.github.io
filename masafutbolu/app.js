@@ -1,5 +1,5 @@
 import {W,H,DISC_R,BALL_R,GOAL_HALF,SEATS,occupied,mySeat,teamSeats,teamName,canStart,validCode,makeCode,initialBoard,discTeam,simulateShot,TURN_MS} from './game.js?v=1';
-import {onlineTransport,localTransport,connectedSeats} from './transport.js?v=1';
+import {onlineTransport,localTransport,connectedSeats} from './transport.js?v=2';
 const $=id=>document.getElementById(id),show=(id,on=true)=>$(id).hidden=!on,el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const params=new URLSearchParams(location.search),DEMO=params.get('demo')==='1';
 const config=window.FOOTBALL_FIREBASE_CONFIG||{},configured=!!(config.apiKey&&config.projectId&&config.databaseURL&&config.appId);
@@ -156,7 +156,7 @@ $('copyCode').onclick=()=>copy(code);async function invite(){const u=new URL(loc
 $('invite').onclick=invite;$('gameInvite').onclick=invite;$('helpButton').onclick=()=>$('help').showModal();$('closeHelp').onclick=$('okHelp').onclick=()=>$('help').close();
 $('name').value=sessionStorage.getItem('redsun-football-name')||'';$('code').value=(params.get('room')||'').toUpperCase();
 async function init(){
- if(!DEMO&&!configured){$('connectionText').textContent='Firebase ayarı yok';$('homeStatus').textContent='Tombala Firebase yapılandırması bulunamadı. Yerel deneme çalışır.';return}
+ if(!DEMO&&!configured){$('connectionText').textContent='Firebase ayarı yok';$('homeStatus').textContent='Masa futbolu Firebase yapılandırması bulunamadı. Yerel deneme çalışır.';return}
  try{transport=DEMO?localTransport():await onlineTransport(config);transport.onConnection(on=>{$('connection').className='conn '+(on?'online':'offline');$('connectionText').textContent=on?(DEMO?'Yerel deneme':'Çevrim içi'):'Bağlantı bekleniyor';render()});
   if(DEMO){show('practice');$('demo').textContent='Çevrim içi moda dön';$('homeStatus').textContent='Yerel deneme · Sekmeler arası veya botla'}
   const c=(params.get('room')||sessionStorage.getItem('redsun-football-room')||'').toUpperCase();if(validCode(c)){const l=await transport.getLobby(c);if(l&&mySeat(l,transport.uid))enter(c)}render()

@@ -45,21 +45,29 @@ export async function onlineTransport(config){
  const touch=c=>db.update(root,activityWrites(c,stamp()));
  const pw=(s,active)=>activityWrites(s.code,stamp(),{uid,conn:s.conn,present:active});
  const serial=fn=>{const p=presenceChain.catch(()=>{}).then(fn);presenceChain=p.catch(e=>console.warn('presence',e));return p};
- const cancel=async s=>Promise.allSettled(Object.keys(pw(s,false)).map(p=>db.onDisconnect(db.ref(database,p)).cancel()));
+ // Schedule only the per-connection removal. Cross-room server timestamp writes
+ // at onDisconnect registration can be denied by the existing football rules.
+ const presenceRef=s=>ref(s.code,'presence/'+uid+'/'+s.conn);
+ const cancel=s=>db.onDisconnect(presenceRef(s)).cancel();
  function mark(){
-  const s=roomSession;if(!s||!transport.connected||s.ready||s.marking)return;
-  s.marking=true;const generation=epoch;
-  serial(async()=>{
+  const s=roomSession;if(!s||!transport.connected||s.ready)return;
+  if(s.marking)return s.pending;
+  s.marking=true;s.error=null;const generation=epoch;
+  s.pending=serial(async()=>{
    if(s!==roomSession||!transport.connected||epoch!==generation)return;
-   await db.onDisconnect(root).update(pw(s,false));
+   await db.onDisconnect(presenceRef(s)).remove();
    if(s!==roomSession||!transport.connected||epoch!==generation){if(transport.connected&&epoch===generation)await cancel(s);return}
    await db.update(root,pw(s,true));
    if(s===roomSession&&transport.connected&&epoch===generation){s.ready=true;if(hostLobby)pump(s.code)}
-  }).catch(e=>{console.warn('presence registration',e);if(s===roomSession&&transport.connected)setTimeout(()=>{if(s===roomSession)mark()},3000)}).finally(()=>{s.marking=false;if(s===roomSession&&transport.connected&&epoch!==generation)mark()})
+  }).catch(e=>{s.error=e;console.warn('presence registration',e);if(s===roomSession&&transport.connected)setTimeout(()=>{if(s===roomSession)mark()},3000)}).finally(()=>{s.marking=false;s.pending=null;if(s===roomSession&&transport.connected&&epoch!==generation)mark()});
+  return s.pending
  }
  function release(){
   const s=roomSession;roomSession=null;if(!s)return;
-  serial(async()=>{if(!transport.connected)return;try{await db.update(root,pw(s,false));await cancel(s)}catch(e){console.warn('presence release',e)}}).catch(()=>{})
+  serial(async()=>{if(!transport.connected)return;try{
+   try{await db.update(root,pw(s,false))}catch(e){await db.remove(presenceRef(s))}
+   await cancel(s)
+  }catch(e){console.warn('presence release',e)}}).catch(()=>{})
  }
  async function sweep(){
   if(!transport.connected||sweeping||Date.now()-lastSweep<SWEEP_MS)return;sweeping=true;lastSweep=Date.now();
@@ -72,7 +80,17 @@ export async function onlineTransport(config){
  }
  function maintain(){if(!transport.connected)return;const s=roomSession;if(s){if(!s.ready)mark();else serial(()=>s===roomSession&&transport.connected?touch(s.code):null).catch(()=>{})}sweep()}
  function stopHost(){hostOff?.();hostOff=null;hostLobby=null;hostMatch=null;queued=false}
- function ready(c){if(!transport.connected)throw E('Bağlantın yok.');if(roomSession?.code!==c||!roomSession.ready)throw E('Masa bağlantısı hazırlanıyor. Tekrar dene.')}
+ async function ready(c){
+  if(!transport.connected)throw E('Bağlantın yok.');
+  const s=roomSession;
+  if(s?.code!==c)throw E('Masa bağlantısı hazırlanıyor. Tekrar dene.');
+  if(!s.ready){
+   let timer;
+   try{await Promise.race([mark(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(E('Masa bağlantısı zaman aşımına uğradı. Tekrar dene.')),8000)})])}finally{clearTimeout(timer)}
+  }
+  if(roomSession!==s||!transport.connected)throw E('Masa bağlantısı kesildi.');
+  if(!s.ready)throw s.error||E('Masa bağlantısı hazırlanıyor. Tekrar dene.')
+ }
  async function pump(c){
   if(c!==current||!hostLobby||!transport.connected||!roomSession?.ready)return;if(hostBusy){queued=true;return}hostBusy=true;
   const process=async()=>{
@@ -106,9 +124,9 @@ export async function onlineTransport(config){
  async getLobby(c){return get(c,'lobby')},
  async create(c,name,min){const l=lobbyData(uid,name,min);l.createdAt=stamp();await db.update(root,{[path(c,'lobby')]:l,...activityWrites(c,stamp())})},
  async join(c,name){for(let i=0;i<4;i++){const l=await get(c,'lobby'),s=joinSeat(l,uid);if(mySeat(l,uid)){await touch(c);return}try{await db.update(root,{[path(c,'lobby/seats/'+s)]:seatData(uid,name),...activityWrites(c,stamp())});return}catch(e){const n=await get(c,'lobby');joinSeat(n,uid);if(i===3||!n?.seats?.[s])throw e}}},
- async choose(c,team,readyFlag){ready(c);const l=await get(c,'lobby'),s=mySeat(l,uid),p=changeSeat(l,uid,team,readyFlag);await db.set(ref(c,'lobby/seats/'+s),p)},
- async start(c){ready(c);const l=await get(c,'lobby'),presence=await get(c,'presence');if(l?.owner!==uid||!canStart(l)||!connectedSeats(l,presence,uid))throw E('Her iki taraf ve tüm misafirler hazır olmalı.');const g=newMatch(l,now());await db.update(ref(c),{match:str(g),'lobby/phase':'playing'})},
- async shoot(c,command){ready(c);const token=id(),cmd={...command,id:token,at:now()};const p=new Promise((res,rej)=>{const timer=setTimeout(()=>{pending.delete(token);rej(E('Yanıt gelmedi. Oda sahibinin bağlantısını kontrol et.'))},15000);pending.set(token,{res,rej,timer})});
+ async choose(c,team,readyFlag){await ready(c);const l=await get(c,'lobby'),s=mySeat(l,uid),p=changeSeat(l,uid,team,readyFlag);await db.set(ref(c,'lobby/seats/'+s),p)},
+ async start(c){await ready(c);const l=await get(c,'lobby'),presence=await get(c,'presence');if(l?.owner!==uid||!canStart(l)||!connectedSeats(l,presence,uid))throw E('Her iki taraf ve tüm misafirler hazır olmalı.');const g=newMatch(l,now());await db.update(ref(c),{match:str(g),'lobby/phase':'playing'})},
+ async shoot(c,command){await ready(c);const token=id(),cmd={...command,id:token,at:now()};const p=new Promise((res,rej)=>{const timer=setTimeout(()=>{pending.delete(token);rej(E('Yanıt gelmedi. Oda sahibinin bağlantısını kontrol et.'))},15000);pending.set(token,{res,rej,timer})});
   db.set(ref(c,'commands/'+uid+'/'+token),str(cmd)).catch(e=>{const v=pending.get(token);if(v){pending.delete(token);clearTimeout(v.timer);v.rej(e)}});return p
  },
  async tick(c){if(c===current&&hostLobby&&hostMatch?.status==='playing'&&now()>=Math.min(hostMatch.endAt,hostMatch.deadline)&&now()>=hostMatch.turnAt)pump(c)},
