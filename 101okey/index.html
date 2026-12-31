@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="tr">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#213b2b"><meta name="robots" content="noindex">
-<title>RedSun 101 · Kahvehane</title><link rel="stylesheet" href="./style.css">
+<title>RedSun 101 · Kahvehane</title><link rel="stylesheet" href="./style.css?v=20261231-r2">
 <!-- GitHub Pages'deki mevcut tombala projesinin Firebase ayarını kullanır. -->
 <script src="../tombala/firebase-config.js"></script>
-<script src="./firebase-config.js"></script><script type="module" src="./app.js"></script></head>
+<script src="./firebase-config.js"></script><script type="module" src="./app.js?v=20261231-r2"></script></head>
 <body>
 <header class="header"><a class="brand" href="../"><span class="brand-mark">✺</span><b>REDSUN</b><small>101 KAHVEHANE</small></a>
 <div class="header-right"><span id="connection" class="connection"><i></i><span id="connectionText">Bağlanıyor…</span></span><button id="help" class="quiet" title="Oyun kuralları">?</button><button id="leave" class="quiet" hidden>Çıkış</button></div></header>
@@ -15,7 +15,7 @@
    <div class="home-title"><h2>Masaya otur</h2><span class="wallet">🪙 <b id="homeWallet">100</b> TL</span></div>
    <label for="name">Oyuncu adın</label><input id="name" maxlength="22" placeholder="Adını yaz" autocomplete="nickname">
    <label for="rounds">Oynanacak el sayısı</label><select id="rounds"><option value="3">3 el</option><option value="5" selected>5 el</option><option value="10">10 el</option><option value="0">Sınırsız</option></select>
-   <button class="primary wide" id="create" disabled>+ Masa kur</button>
+   <label for="assistance">Istaka yardımı</label><select id="assistance"><option value="on">Yardımlı (seri / çift otomatik dizme)</option><option value="off">Yardımsız</option></select><button class="primary wide" id="create" disabled>+ Masa kur</button>
    <div class="divider"><span>veya arkadaşına katıl</span></div><div class="join"><input id="code" placeholder="ODA KODU" maxlength="8" autocomplete="off" autocapitalize="characters"><button class="secondary" id="join" disabled>Katıl</button></div>
    <p class="muted small" id="homeStatus">4 kişilik özel masa · Sanal TL</p>
    <button class="quiet wide" id="demo">Tek kişilik deneme / yerel masa</button><button class="secondary wide" id="practice" hidden>3 deneme oyuncusuyla başla</button>
@@ -28,8 +28,8 @@
  <div class="panel lobby-bottom"><div><strong id="lobbyMessage"></strong><p id="lobbyRounds" class="small muted"></p></div><button id="start" class="primary" hidden>Oyunu başlat</button></div>
 </section>
 <section id="game" class="screen game" hidden>
- <div class="gamebar"><div class="game-room"><span class="tag" id="roundLabel">1. el</span><span class="muted small" id="roomLabel"></span></div><div class="turn-status" id="turnStatus"></div><div class="game-actions"><button class="quiet" id="scoreButton">Skor</button><button class="menu-button" id="menuButton"><span class="cup-icon">☕</span> Menü <span id="walletBalance">100 TL</span></button></div></div>
- <div class="table">
+ <div class="gamebar"><div class="game-room"><span class="tag" id="roundLabel">1. el</span><span class="muted small" id="roomLabel"></span></div><div class="turn-status" id="turnStatus"></div><div class="game-actions"><button class="quiet" id="gameInvite">Davet ↗</button><button class="quiet" id="playersButton">Oyuncular</button><button class="quiet" id="scoreButton">Skor</button><button class="menu-button" id="menuButton"><span class="cup-icon">☕</span> Menü <span id="walletBalance">100 TL</span></button></div></div>
+ <div id="reactionBar" class="reaction-bar" aria-label="Oyuncu tepkileri"></div><div class="table">
    <div id="leftSeat" class="seat side"></div>
    <div id="topSeat" class="seat top"></div>
    <div id="rightSeat" class="seat side"></div>
@@ -44,16 +44,16 @@
   <div id="drafts" class="drafts" hidden></div>
   <div class="rack-frame"><div class="rack" id="rack" aria-label="Istaka"></div></div>
   <div class="toolbar">
-   <div class="sorters"><button id="sortColor" class="quiet">Renk</button><button id="sortNumber" class="quiet">Sayı</button><button id="clear" class="quiet">Temizle</button></div>
+   <div class="sorters"><button id="sortColor" class="quiet">Renk</button><button id="sortNumber" class="quiet">Sayı</button><button id="assistToggle" class="quiet" aria-pressed="true">Yardım: Açık</button><button id="autoSeries" class="quiet assisted">Seri diz</button><button id="autoPairs" class="quiet assisted">Çift diz</button><button id="clear" class="quiet">Temizle</button></div>
    <div class="main-tools"><button id="addDraft" class="secondary">Per ayır</button><button id="lay" class="secondary">Yere aç</button><button id="extend" class="quiet">İşle</button><button id="swap" class="quiet" title="Yerdeki okeyi normal taşla değiştir">Okey al</button><button id="returnTile" class="quiet" hidden>Geri ver</button><button id="discard" class="primary">Taş at</button></div>
   </div>
-  <p class="small muted rack-hint" id="rackHint">Taşları tıkla veya sürükleyerek sırala. Bir per seçip “Per ayır”a bas.</p>
+  <p class="small muted rack-hint" id="rackHint">Taşı basılı tutup istediğin yuvaya bırak. Perlerini sıra beklerken hazırlayabilirsin.</p>
  </div>
 </section>
 </main>
 <dialog id="menuDialog" class="dialog menu-dialog"><div class="dialog-head"><div><div class="overline">KAHVEHANE</div><h2>Menü</h2></div><button class="close" data-close="menuDialog" aria-label="Kapat">×</button></div><div class="menu-meta"><div class="wallet">🪙 <b id="menuWallet">100</b> TL</div><label>Sipariş kime? <select id="giftTarget"></select></label></div><div class="menu-tabs"><button id="allMenu" class="active" data-filter="all">Tümü</button><button data-filter="drink">İçecekler</button><button data-filter="food">Yiyecekler</button></div><div class="menu-grid" id="menuItems"></div><p class="muted small">Masada en fazla 4 ürün. Tıklayarak tüket, bitince tekrar al.</p></dialog>
-<dialog id="scoresDialog" class="dialog"><div class="dialog-head"><div><div class="overline">SKOR TABLOSU</div><h2 id="scoreTitle">El durumu</h2></div><button class="close" data-close="scoresDialog" aria-label="Kapat">×</button></div><div id="resultInfo"></div><div id="scoreRows" class="score-rows"></div><button id="nextRound" class="primary wide" hidden>Sonraki eli başlat</button><button id="backToGame" class="quiet wide">Masaya dön</button></dialog>
+<dialog id="playersDialog" class="dialog"><div class="dialog-head"><div><div class="overline">MASADAKİLER</div><h2>Oyuncular</h2></div><button class="close" data-close="playersDialog" aria-label="Kapat">×</button></div><div id="managePlayers" class="manage-players"></div><button id="inviteFromPlayers" class="secondary wide">Davet bağlantısını kopyala</button><p class="small muted manage-note">Oda sahibi ayrılan bir oyuncunun koltuğunu boşaltabilir. Yeni oyuncu kalan taşlarla devam eder.</p></dialog><dialog id="scoresDialog" class="dialog"><div class="dialog-head"><div><div class="overline">SKOR TABLOSU</div><h2 id="scoreTitle">El durumu</h2></div><button class="close" data-close="scoresDialog" aria-label="Kapat">×</button></div><div id="resultInfo"></div><div id="scoreRows" class="score-rows"></div><button id="nextRound" class="primary wide" hidden>Sonraki eli başlat</button><button id="backToGame" class="quiet wide">Masaya dön</button></dialog>
 <dialog id="helpDialog" class="dialog"><div class="dialog-head"><h2>Nasıl oynanır?</h2><button class="close" data-close="helpDialog" aria-label="Kapat">×</button></div>
-<div class="rules-text"><p><b>Taş çek, per oluştur, bir taş at.</b> İlk oyuncu 22, diğerleri 21 taşla başlar. Kapalıdan veya önceki oyuncunun attığı taştan çek.</p><p><b>Seri ve grup:</b> Aynı renkte ardışık en az 3 taş veya aynı sayıdan farklı renkte 3–4 taş. 13–1 birleşmez. İlk açılışın toplamı en az 101 olmalı; alternatif olarak 5 çift açabilirsin.</p><p><b>Per hazırlama:</b> Istakadan birkaç taş seç, “Per ayır”a bas. Birden çok per hazırlayıp “Yere aç” ile gönder. Elini açtıktan sonra bir taş ve masadan per seçerek “İşle” yap. Okeyin temsil ettiği taşla okeyi geri alabilirsin.</p><p><b>Bitme:</b> Tüm taşları açıp son taşı at. Yandan aldığın taşı aynı turda kullan; kullanamazsan geri ver (+101 ceza). Kapalı deste biterse el biter. En düşük toplam skor kazanır.</p><p><b>Kahvehane:</b> Menüden sipariş ver ya da arkadaşına ısmarla. Kendi ürününe tıklayarak yudumla veya ye. Her elin kazananına 50 sanal TL. Gerçek para yok.</p><p class="muted">Arkadaşlar arası sürüm; oda sahibi açık kalmalı. Turnuva kurallarının tüm ayrıntıları uygulanmaz.</p></div><button class="primary wide" data-close="helpDialog">Anladım</button></dialog>
+<div class="rules-text"><p><b>Taş çek, per oluştur, bir taş at.</b> İlk oyuncu 22, diğerleri 21 taşla başlar. Kapalıdan veya önceki oyuncunun attığı taştan çek.</p><p><b>Seri ve grup:</b> Aynı renkte ardışık en az 3 taş veya aynı sayıdan farklı renkte 3–4 taş. 13–1 birleşmez. İlk açılışın toplamı en az 101 olmalı; alternatif olarak 5 çift açabilirsin.</p><p><b>Per hazırlama:</b> Sıra kimde olursa olsun ıstakadan birkaç taş seçip “Per ayır”a bas. Perler yukarıda kalırken diğer taşlardan birini atabilirsin. Sıran geldiğinde “Yere aç” ile gönder. Yardım açıkken seri veya çiftleri otomatik diz.  Elini açtıktan sonra bir taş ve masadan per seçerek “İşle” yap. Okeyin temsil ettiği taşla okeyi geri alabilirsin.</p><p><b>Bitme:</b> Tüm taşları açıp son taşı at. Yandan aldığın taşı aynı turda kullan; kullanamazsan geri ver (+101 ceza). Kapalı deste biterse el biter. En düşük toplam skor kazanır.</p><p><b>Kahvehane:</b> Menüden sipariş ver ya da arkadaşına ısmarla. Kendi ürününe tıklayarak yudumla veya ye. Her elin kazananına 50 sanal TL. Gerçek para yok.</p><p class="muted">Arkadaşlar arası sürüm; oda sahibi açık kalmalı. Turnuva kurallarının tüm ayrıntıları uygulanmaz.</p></div><button class="primary wide" data-close="helpDialog">Anladım</button></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 </body></html>
